@@ -1,8 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-export function ProjectReel() {
+export function ProjectReel({
+  videoUrl,
+  poster,
+}: {
+  videoUrl: string | null;
+  poster: string;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -31,13 +38,25 @@ export function ProjectReel() {
       motionPreference.removeEventListener("change", handleMotionPreferenceChange);
   }, []);
 
+  if (!videoUrl) {
+    return (
+      <Image
+        src={poster}
+        alt=""
+        fill
+        sizes="100vw"
+        className="project-reel-video absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+    );
+  }
+
   return (
     <video
       ref={videoRef}
       aria-label="RESE.Q MK2 durante una dimostrazione alla Maker Faire"
       className="project-reel-video absolute inset-0 -z-20 h-full w-full object-cover"
-      src="/video/reseq_mk2_makerfaire.mp4"
-      poster="/robot/reseq-mk2.jpg"
+      src={videoUrl}
+      poster={poster}
       autoPlay
       muted
       loop

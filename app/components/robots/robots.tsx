@@ -4,22 +4,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal } from "../shared/ScrollReveal/scroll_reveal";
 import { useTranslation } from "../../i18n/language-provider";
+import {
+  directusAssetUrl,
+  type CmsProject,
+} from "../../lib/directus-types";
 
-const robots = [
-  {
-    name: "RESE.Q MK1",
-    image: "/robot/reseq-mk1.png",
-    href: "/projects#mk1",
-  },
-  {
-    name: "RESE.Q MK2",
-    image: "/robot/reseq-mk2.jpg",
-    href: "/projects#mk2",
-  },
-];
-
-export function Robots() {
+export function Robots({ projects }: { projects: CmsProject[] }) {
   const { t } = useTranslation();
+  const robots = projects.map((project) => {
+    const generation = /mk1/i.test(project.title)
+      ? "mk1"
+      : /mk2/i.test(project.title)
+        ? "mk2"
+        : null;
+    const cover = project.gallery[0]?.directus_files_id;
+
+    return {
+      id: project.id,
+      name: project.title.toUpperCase(),
+      image: cover ? directusAssetUrl(cover, { width: 1200, quality: 80 }) : null,
+      href: generation ? `/projects#${generation}` : "/projects",
+    };
+  });
 
   return (
     <section
@@ -41,7 +47,7 @@ export function Robots() {
         <div className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {robots.map((robot) => (
             <ScrollReveal
-              key={robot.name}
+              key={robot.id}
               className="w-full"
               direction="up"
             >
@@ -50,13 +56,15 @@ export function Robots() {
                 aria-label={`${robot.name} · ${t("projects.discover")}`}
                 className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#397778]"
               >
-                <Image
-                  src={robot.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                {robot.image && (
+                  <Image
+                    src={robot.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                )}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-black/30 transition-colors duration-300 group-hover:bg-black/40"

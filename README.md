@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sito Team ISAAC
 
-## Getting Started
+This website uses Nextjs. Eventi, membri, progetti, sponsor e i relativi
+media vengono letti da Directus; le modifiche editoriali non richiedono
+modifiche al codice.
 
-First, run the development server:
+## Avvio in locale
+
+Prerequisiti: Node.js e pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apri [http://localhost:3000](http://localhost:3000). Non servono variabili
+`.env` per la connessione al CMS: il sito legge le API pubbliche di
+`cms.teamisaac.it`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Gestire i contenuti senza scrivere codice
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Apri il [pannello Directus](https://cms.teamisaac.it/admin) e accedi con un
+   account autorizzato. Se non hai un account, chiedi l'accesso al team: non
+   inserire credenziali nel repository.
+2. Apri la raccolta corrispondente (`Event`, `Member`, `Projects` o `sponsor`),
+   crea o modifica un elemento e salva.
+3. Per immagini e video, carica o seleziona un file nel relativo campo media
+   della raccolta. I file vengono serviti da Directus; non occorre copiarli
+   dentro `public/`.
 
-## Learn More
+I nomi delle raccolte rispettano maiuscole e minuscole. Compila entrambe le
+lingue quando sono disponibili; se manca una descrizione tradotta, alcune
+sezioni mostrano quella dell'altra lingua.
 
-To learn more about Next.js, take a look at the following resources:
+### Eventi — `Event`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Crea un elemento per ogni evento/edizione.
+- Compila `title`, `date` (`YYYY-MM`), `description_ita` e
+  `description_eng`.
+- Collega le fotografie nel campo `gallery`. Le prime tre fotografie sono
+  usate nella scheda dell'evento; tutte possono comparire nella pagina dei
+  dettagli e nel collage.
+- `order_by` è numerico e crescente: il valore più basso viene mostrato per
+  primo nell'elenco.
+- Il collegamento alla pagina di dettaglio viene generato dal titolo e
+  dall'ID Directus: non è necessario creare uno slug.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Membri — `Member`
 
-## Deploy on Vercel
+- Compila `name`, `surname`, `role` e, se disponibili, `email` e `linkedin`.
+- Seleziona la foto in `picture`.
+- `field` determina in quale area appare il membro. Usa uno o più codici,
+  separati da spazi: `sf` (Software), `mg` (Management), `mc` (Meccanica),
+  `el` (Elettronica), `cm` (Comunicazione). Per esempio, `sf mg` assegna il
+  membro a entrambe le aree.
+- `priority` è numerico e crescente: i valori più bassi vengono mostrati
+  prima all'interno dell'area.
+- Attualmente il sito non applica un filtro basato su `is_active` o su uno
+  stato del membro: modificare questi campi da solo non nasconde la scheda.
+  Per escludere un ex membro conservandone i dati, serve aggiungere un filtro
+  nel codice.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Progetti e robot — `Projects`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Mantieni i due elementi usati dal sito, uno con `MK1` e uno con `MK2` nel
+  titolo: le pagine li identificano tramite questi testi.
+- `description_ita` e `description_eng` contengono le descrizioni del progetto.
+- `specs_ita` e `specs_eng` sono elenchi di sezioni tecniche. Ogni sezione
+  contiene `category`, `title` e `items`; ciascun elemento di `items` contiene
+  `label` e `value`. Mantieni questa struttura e traduci entrambi i campi
+  quando aggiorni le specifiche. Attualmente la pagina mostra le specifiche
+  del record MK1. Esempio:
+
+  ```json
+  [
+    {
+      "title": "MK1",
+      "category": "Informatica",
+      "items": [
+        { "label": "Sistema operativo", "value": "Ubuntu" },
+        { "label": "Middleware", "value": "ROS2" }
+      ]
+    }
+  ]
+  ```
+- Collega le immagini in `gallery`. La prima immagine è usata come copertina;
+  al momento il sito non mostra le altre immagini della raccolta.
+- `video` è il video Directus del progetto; quello di MK2 viene usato come
+  sfondo della pagina Progetti.
+
+### Sponsor — `sponsor`
+
+- Compila `name`, `url` e `sorted`, quindi seleziona il logo in `logo`.
+- `sorted` è numerico e crescente: il valore più basso viene mostrato per
+  primo. Inserisci l'URL completo, incluso `https://`.
+
+### Quando compare una modifica
+
+Le API Directus devono essere leggibili pubblicamente dal sito e Directus deve
+continuare a servire gli asset. Le richieste sono eseguite lato server e
+memorizzate nella cache Next.js con il profilo `hours` (rivalidazione dopo
+un'ora). Perciò un salvataggio non aggiorna necessariamente la pagina subito:
+attendi la successiva rivalidazione e ricarica il sito. Non c'è un comando di
+invalidazione editoriale nel pannello del sito.
+
+Alcuni elementi grafici non appartengono alle raccolte CMS e restano nel
+repository, per esempio la favicon e alcune immagini di presentazione. Eventi,
+foto dei membri, progetti, video e loghi degli sponsor sono invece gestiti da
+Directus.
+
+## Sviluppare l'integrazione
+
+- Gli endpoint, il controllo delle risposte, l'ordinamento e la cache sono in
+  [`app/lib/directus.ts`](./app/lib/directus.ts).
+- I tipi delle raccolte, la costruzione degli URL degli asset e gli slug degli
+  eventi sono in [`app/lib/directus-types.ts`](./app/lib/directus-types.ts).
+- Le chiamate alle collezioni sono server-side; i dati vengono passati ai
+  componenti che li visualizzano. Mantieni questo confine: non aggiungere
+  richieste CMS direttamente nei componenti client.
+- Le raccolte usate e i relativi endpoint sono:
+  - [`Member`](https://cms.teamisaac.it/items/Member)
+  - [`Event`](https://cms.teamisaac.it/items/Event?fields=*,gallery.*)
+  - [`Projects`](https://cms.teamisaac.it/items/Projects?fields=*,gallery.*)
+  - [`sponsor`](https://cms.teamisaac.it/items/sponsor)
+- Gli asset Directus si costruiscono con `directusAssetUrl()` e l'host CMS
+  deve restare consentito in [`next.config.ts`](./next.config.ts) per
+  l'ottimizzazione immagini.
+
+Per aggiungere o modificare contenuti supportati:
+
+1. Verifica nella raccolta Directus i nomi, i tipi e la forma dei campi
+   restituiti dall'API; le relazioni a file possono avere strutture diverse.
+2. Aggiorna i tipi in `app/lib/directus-types.ts` e la richiesta/validazione
+   in `app/lib/directus.ts`. Mantieni errori espliciti in caso di risposta
+   HTTP non valida o struttura inattesa.
+3. Ordina i record esplicitamente se l'ordine editoriale è importante.
+   Passa i dati dal Server Component alla pagina o al componente che li
+   utilizza e gestisci gli asset con `directusAssetUrl()`.
+4. Verifica la raccolta, la pagina e le relazioni media sia con dati reali
+   sia in caso di contenuti mancanti; aggiorna questa guida se cambiano i
+   campi redazionali.
+
+Prima di consegnare una modifica, esegui:
+
+```bash
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+```
+
+L'ambiente di build e quello di produzione devono poter raggiungere
+`cms.teamisaac.it`. Le API usate dal frontend sono pubbliche e non richiedono
+un token applicativo: non aggiungere credenziali CMS al client o al repository.

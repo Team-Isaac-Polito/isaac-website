@@ -9,45 +9,52 @@ import { ProjectReel } from "./project-reel";
 import { IsaacButton } from "../components/shared/IsaacButton/isaac_button";
 import { FaArrowDown, FaGithub } from "react-icons/fa";
 import { useTranslation } from "../i18n/language-provider";
+import {
+  directusAssetUrl,
+  type CmsProject,
+} from "../lib/directus-types";
 
-const systems = [
-  {
-    number: "01",
-    name: "Software",
-    note: "projects.system.software.note",
-    details: [
-      ["projects.label.os", "Ubuntu", "Ubuntu"],
-      ["projects.label.middleware", "ROS 2", "ROS 2"],
-      ["projects.label.languages", "Python · C++", "Python · C++"],
-    ],
-  },
-  {
-    number: "02",
-    name: "Electronics",
-    note: "projects.system.electronics.note",
-    details: [
-      ["projects.label.onboardComputer", "NVIDIA Jetson Xavier", "NVIDIA Jetson Xavier"],
-      ["projects.label.microcontroller", "Raspberry Pi Pico", "Raspberry Pi Pico"],
-      ["projects.label.communication", "CAN bus · Wi-Fi · 4G", "CAN bus · Wi-Fi · 4G"],
-      ["projects.label.depthSensor", "Intel RealSense D435i", "Intel RealSense D435i"],
-      ["projects.label.power", "Batteria Samsung Li-ion", "Samsung Li-ion battery"],
-    ],
-  },
-  {
-    number: "03",
-    name: "Mechanics",
-    note: "projects.system.mechanics.note",
-    details: [
-      ["projects.label.traction", "Cingoli con tensionatore dinamico", "Tracks with dynamic tensioner"],
-      ["projects.label.tractionMotors", "Pololu 25D", "Pololu 25D"],
-      ["projects.label.actuation", "Dynamixel AX-12+", "Dynamixel AX-12+"],
-      ["projects.label.degreesOfFreedom", "3 tra giunto e braccio", "3 across joint and arm"],
-    ],
-  },
-] as const;
+function requiredProject(projects: CmsProject[], generation: "mk1" | "mk2") {
+  const project = projects.find((item) =>
+    item.title.toLowerCase().includes(generation),
+  );
+  if (!project) {
+    throw new Error(
+      `Directus did not return the RESE.Q ${generation.toUpperCase()} project`,
+    );
+  }
+  return project;
+}
 
-export default function ProjectsContent() {
+function projectCover(project: CmsProject) {
+  const assetId = project.gallery[0]?.directus_files_id;
+  if (!assetId) {
+    throw new Error(`Directus project "${project.title}" has no gallery cover`);
+  }
+  return directusAssetUrl(assetId, { width: 1600, quality: 85 });
+}
+
+function projectDescription(project: CmsProject, language: string) {
+  const primary =
+    language === "it" ? project.description_ita : project.description_eng;
+  const secondary =
+    language === "it" ? project.description_eng : project.description_ita;
+  return primary || secondary || "";
+}
+
+export default function ProjectsContent({
+  projects,
+}: {
+  projects: CmsProject[];
+}) {
   const { t, language } = useTranslation();
+  const mk1 = requiredProject(projects, "mk1");
+  const mk2 = requiredProject(projects, "mk2");
+  const specifications = language === "it" ? mk1.specs_ita : mk1.specs_eng;
+
+  if (!specifications?.length) {
+    throw new Error(`Directus project "${mk1.title}" has no specifications`);
+  }
 
   return (
     <>
@@ -56,7 +63,10 @@ export default function ProjectsContent() {
           id="robot"
           className="project-hero relative isolate flex min-h-[min(48rem,100svh)] flex-col items-center justify-between overflow-hidden bg-[#1b1b3a] px-5 pb-7 pt-24 text-white sm:px-8 sm:pb-9 lg:px-16"
         >
-          <ProjectReel />
+          <ProjectReel
+            videoUrl={mk2.video ? directusAssetUrl(mk2.video) : null}
+            poster={projectCover(mk2)}
+          />
           <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#10102a]/55 via-[#1b1b3a]/50 to-[#10102a]/80" />
           <div
             aria-hidden="true"
@@ -105,7 +115,7 @@ export default function ProjectsContent() {
             <ScrollReveal direction="right" delayMs={100}>
               <div className="border-l-2 border-[#478d8d] pl-6 sm:pl-8">
                 <p className="text-xl leading-relaxed text-[#4f4f60] sm:text-2xl">
-                  {t("projects.systemText1")}
+                  {projectDescription(mk2, language)}
                 </p>
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#676778]">
                   {t("projects.systemText2")}
@@ -131,35 +141,33 @@ export default function ProjectsContent() {
             </ScrollReveal>
 
             <div className="border-t-2 border-[#1b1b3a]">
-              {systems.map((system) => (
-                <ScrollReveal key={system.number} direction="up">
+              {specifications.map((system, index) => (
+                <ScrollReveal key={system.category} direction="up">
                   <section className="grid gap-6 border-b border-[#1b1b3a]/20 py-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:py-10">
                     <div className="grid grid-cols-[3rem_1fr] gap-3">
                       <span className="pt-1 font-mono text-sm text-[#478d8d]">
-                        {system.number}
+                        {String(index + 1).padStart(2, "0")}
                       </span>
                       <div>
                         <h3 className="text-3xl font-extrabold">
-                          {language === "it" && system.name === "Electronics"
-                            ? "Elettronica"
-                            : language === "it" && system.name === "Mechanics"
-                              ? "Meccanica"
-                              : system.name}
+                          {system.category}
                         </h3>
-                        <p className="mt-2 text-sm text-[#676778]">
-                          {t(system.note)}
-                        </p>
+                        {system.title && (
+                          <p className="mt-2 text-sm text-[#676778]">
+                            {system.title}
+                          </p>
+                        )}
                       </div>
                     </div>
                     <dl className="divide-y divide-[#1b1b3a]/10">
-                      {system.details.map(([label, italianValue, englishValue]) => (
+                      {system.items.map((item) => (
                         <div
-                          key={label}
+                          key={item.label}
                           className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 py-3 text-sm sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-4 sm:text-base"
                         >
-                          <dt className="text-[#676778]">{t(label)}</dt>
+                          <dt className="text-[#676778]">{item.label}</dt>
                           <dd className="font-semibold text-[#1b1b3a]">
-                            {language === "it" ? italianValue : englishValue}
+                            {item.value}
                           </dd>
                         </div>
                       ))}
@@ -194,8 +202,8 @@ export default function ProjectsContent() {
                 <article id="mk1" className="group scroll-mt-24">
                   <div className="project-photo relative aspect-4/3 overflow-hidden bg-[#f6f5f0]">
                     <Image
-                      src="/robot/reseq-mk1.png"
-                      alt={t("projects.mk1Alt")}
+                      src={projectCover(mk1)}
+                      alt={mk1.title}
                       fill
                       sizes="(min-width: 768px) 48vw, 100vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -205,11 +213,13 @@ export default function ProjectsContent() {
                     </span>
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-[#1b1b3a]/25 pb-4">
-                    <h3 className="text-3xl font-extrabold">RESE.Q MK1</h3>
+                    <h3 className="text-3xl font-extrabold">
+                      {mk1.title.toUpperCase()}
+                    </h3>
                     <span className="text-sm font-semibold text-[#4f4f60]">{t("projects.base")}</span>
                   </div>
                   <p className="mt-4 max-w-xl leading-relaxed text-[#4f4f60]">
-                    {t("projects.mk1Text")}
+                    {projectDescription(mk1, language)}
                   </p>
                 </article>
               </ScrollReveal>
@@ -218,8 +228,8 @@ export default function ProjectsContent() {
                 <article id="mk2" className="group scroll-mt-24 md:mt-16">
                   <div className="project-photo relative aspect-4/3 overflow-hidden bg-[#f6f5f0]">
                     <Image
-                      src="/robot/reseq-mk2.jpg"
-                      alt={t("projects.mk2Alt")}
+                      src={projectCover(mk2)}
+                      alt={mk2.title}
                       fill
                       sizes="(min-width: 768px) 48vw, 100vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -229,11 +239,13 @@ export default function ProjectsContent() {
                     </span>
                   </div>
                   <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-[#1b1b3a]/25 pb-4">
-                    <h3 className="text-3xl font-extrabold">RESE.Q MK2</h3>
+                    <h3 className="text-3xl font-extrabold">
+                      {mk2.title.toUpperCase()}
+                    </h3>
                     <span className="text-sm font-semibold text-[#4f4f60]">{t("projects.nextIteration")}</span>
                   </div>
                   <p className="mt-4 max-w-xl leading-relaxed text-[#4f4f60]">
-                    {t("projects.mk2Text")}
+                    {projectDescription(mk2, language)}
                   </p>
                 </article>
               </ScrollReveal>

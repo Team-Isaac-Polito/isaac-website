@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   createContext,
   useCallback,
   useContext,
@@ -10,7 +11,6 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
-import { getEventTranslationKeys, isKnownEventSlug } from "../events/event-translations";
 import { translations, type Language, type TranslationKey } from "./translations";
 
 interface LanguageContextValue {
@@ -42,19 +42,11 @@ function getServerLanguage(): Language {
   return "it";
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+function DocumentTitleUpdater({ language }: { language: Language }) {
   const pathname = usePathname();
-  const language = useSyncExternalStore(
-    subscribeToLanguage,
-    getSavedLanguage,
-    getServerLanguage,
-  );
 
   useEffect(() => {
-    document.documentElement.lang = language;
-    const eventSlug = pathname.match(/^\/events\/([^/]+)\/?$/)?.[1];
-    if (eventSlug && isKnownEventSlug(eventSlug)) {
-      document.title = `${translations[language][getEventTranslationKeys(eventSlug).name]} | Team ISAAC`;
+    if (/^\/events\/[^/]+\/?$/.test(pathname)) {
       return;
     }
 
@@ -68,6 +60,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
             : "page.title.home";
     document.title = translations[language][titleKey];
   }, [language, pathname]);
+
+  return null;
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getSavedLanguage,
+    getServerLanguage,
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const setLanguage = useCallback((nextLanguage: Language) => {
     window.localStorage.setItem("team-isaac-language", nextLanguage);
@@ -84,7 +90,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>
+      <Suspense fallback={null}>
+        <DocumentTitleUpdater language={language} />
+      </Suspense>
+      {children}
+    </LanguageContext.Provider>
   );
 }
 

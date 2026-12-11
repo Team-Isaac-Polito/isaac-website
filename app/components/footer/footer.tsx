@@ -7,10 +7,12 @@ import {
   FaLinkedin,
   FaYoutube,
 } from "react-icons/fa";
+import { useEffect, useState } from "react";
 import { useTranslation } from "../../i18n/language-provider";
 
 export function Footer() {
   const { t } = useTranslation();
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
   const socialLinks = [
     {
       name: "GitHub",
@@ -33,6 +35,13 @@ export function Footer() {
       icon: <FaYoutube />,
     },
   ];
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setCurrentYear(new Date().getFullYear());
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <footer className="bg-[#1b1b3a] text-white">
@@ -68,7 +77,7 @@ export function Footer() {
         </div>
         <hr className="my-6 border-white/20" />
         <p className="text-sm text-white/75">
-          © {new Date().getFullYear()} Team ISAAC. {t("footer.rights")}
+          © {currentYear ? `${currentYear} ` : ""}Team ISAAC. {t("footer.rights")}
         </p>
       </div>
     </footer>

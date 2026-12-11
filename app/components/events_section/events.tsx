@@ -3,17 +3,25 @@
 import Image from "next/image";
 import { IsaacButton } from "../shared/IsaacButton/isaac_button";
 import { useTranslation } from "../../i18n/language-provider";
+import {
+  directusAssetUrl,
+  type CmsEvent,
+} from "../../lib/directus-types";
 
-export function EventsSection() {
+export function EventsSection({ events }: { events: CmsEvent[] }) {
   const { t } = useTranslation();
-  const eventImages = [
-    "/maker_faire/2022/maker_faire_2022.jpeg",
-    "/robocup/2025/robocup_brazil.jpg",
-    "/notte_dei_ricercatori/2026/notte_dei_ricercatori_1.jpeg",
-    "/notte_dei_ricercatori/2026/notte_dei_ricercatori.jpeg",
-    "/robocup/2025/robot_somewhere.jpg",
-    "/maker_faire/2022/vittorio_doing_something.jpeg",
-  ];
+  const eventImages = events
+    .flatMap((event) =>
+      event.gallery.map((image) => ({
+        id: `${event.id}-${image.id}`,
+        title: event.title,
+        src: directusAssetUrl(image.directus_files_id, {
+          width: 900,
+          quality: 75,
+        }),
+      })),
+    )
+    .slice(0, 6);
 
   return (
     <section
@@ -28,7 +36,7 @@ export function EventsSection() {
       >
         {eventImages.map((image, index) => (
           <div
-            key={image}
+            key={image.id}
             className={`relative flex h-[62%] flex-none overflow-hidden rounded-2xl shadow-lg sm:h-[76%] sm:rounded-3xl w-[46%] md:w-[35%] lg:w-[24%] ${
               index > 0 ? "-ml-[16%] md:-ml-[12%] lg:-ml-[8%]" : ""
             } ${
@@ -45,8 +53,8 @@ export function EventsSection() {
             }`}
           >
             <Image
-              src={image}
-              alt={image}
+              src={image.src}
+              alt={`${image.title} · ${t("events.photoGalleryAlt")}`}
               fill
               sizes="(min-width: 1024px) 24vw, (min-width: 768px) 35vw, 46vw"
               className="object-cover"

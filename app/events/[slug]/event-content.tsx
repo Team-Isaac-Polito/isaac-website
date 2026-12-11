@@ -6,34 +6,34 @@ import { Footer } from "../../components/footer/footer";
 import { MyNavbar } from "../../components/hubjumbo/components/navbar/navbar";
 import { ScrollReveal } from "../../components/shared/ScrollReveal/scroll_reveal";
 import { useTranslation } from "../../i18n/language-provider";
-import { getEventTranslationKeys } from "../event-translations";
-import type { TeamEvent } from "../team-events";
+import {
+  directusAssetUrl,
+  type CmsEvent,
+} from "../../lib/directus-types";
 
-export default function EventContent({ event }: { event: TeamEvent }) {
-  const { t } = useTranslation();
-  const translationKeys = getEventTranslationKeys(event.slug);
-  const sortedEditions = event.editions.toSorted(
-    (edition1, edition2) => parseInt(edition2.year) - parseInt(edition1.year)
-  );
-
-  const editionCount = event.editions.length;
-  const photoCount = event.editions.reduce(
-    (total, edition) => total + edition.photos.length,
-    0,
-  );
+export default function EventContent({ event }: { event: CmsEvent }) {
+  const { t, language } = useTranslation();
+  const description =
+    language === "it"
+      ? event.description_ita || event.description_eng
+      : event.description_eng || event.description_ita;
+  const cover = event.gallery[0]?.directus_files_id;
+  const year = event.date.slice(0, 4);
 
   return (
     <>
       <main className="overflow-hidden bg-[#f6f5f0] text-[#1b1b3a]">
         <section className="relative isolate flex min-h-[38rem] items-end overflow-hidden bg-[#1b1b3a] px-5 pb-14 pt-32 text-white sm:min-h-[46rem] sm:px-10 sm:pb-20 lg:px-16">
-          <Image
-            src={event.heroImage}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          {cover && (
+            <Image
+              src={directusAssetUrl(cover, { width: 1920, quality: 80 })}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#11122d] via-[#11122d]/70 to-[#11122d]/15" />
           <div
             aria-hidden="true"
@@ -45,32 +45,27 @@ export default function EventContent({ event }: { event: TeamEvent }) {
 
           <div className="relative z-10 mx-auto w-full max-w-7xl">
             <Link
-              href="/about#members-title"
+              href="/events"
               className="event-enter mb-10 inline-flex items-center gap-2 text-sm font-semibold text-white/75 transition-colors hover:text-[#f5c64b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <span aria-hidden="true">←</span> {t("events.backToAbout")}
+              <span aria-hidden="true">←</span> {t("events.backToEvents")}
             </Link>
             <p className="event-enter mb-5 text-sm font-bold uppercase tracking-[0.24em] text-[#73b9b4]">
-              {t(translationKeys.category)}
+              {t("events.kicker")} · {year}
             </p>
-            <h1
-              className="event-enter max-w-5xl text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl lg:text-8xl"
-              style={{ animationDelay: "100ms" }}
-            >
-              {t(translationKeys.name)}
+            <h1 className="event-enter max-w-5xl text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl lg:text-8xl">
+              {event.title}
             </h1>
-            <p
-              className="event-enter mt-7 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-2xl"
-              style={{ animationDelay: "200ms" }}
-            >
-              {t(translationKeys.description)}
-            </p>
+            {description && (
+              <p className="event-enter mt-7 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-2xl">
+                {description}
+              </p>
+            )}
             <a
               href="#gallery"
               className="event-enter mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f5c64b] px-7 py-3 font-semibold text-[#1b1b3a] transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              style={{ animationDelay: "300ms" }}
             >
-              {t("events.exploreEditions")}
+              {t("events.exploreGallery")}
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -96,93 +91,51 @@ export default function EventContent({ event }: { event: TeamEvent }) {
               </div>
               <div className="flex gap-3">
                 <div className="rounded-2xl border border-[#1b1b3a]/10 bg-white px-5 py-4 shadow-sm">
-                  <span className="block text-2xl font-extrabold">
-                    {editionCount}
-                  </span>
+                  <span className="block text-2xl font-extrabold">{year}</span>
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#676778]">
-                    {t("events.editions")}
+                    {t("events.year")}
                   </span>
                 </div>
                 <div className="rounded-2xl border border-[#1b1b3a]/10 bg-white px-5 py-4 shadow-sm">
                   <span className="block text-2xl font-extrabold">
-                    {photoCount}
+                    {event.gallery.length}
                   </span>
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#676778]">
-                    {t("events.moments")}
+                    {t("events.photoCount")}
                   </span>
                 </div>
               </div>
             </div>
 
-            <nav
-              aria-label={t("events.goToEdition")}
-              className="mb-12 flex flex-wrap gap-3"
-            >
-              {sortedEditions.map((edition) => (
-                <a
-                  key={edition.year}
-                  href={`#edition-${edition.year}`}
-                  className="rounded-full border border-[#1b1b3a]/15 px-5 py-2 text-sm font-semibold transition-colors hover:border-[#478d8d] hover:bg-[#478d8d] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#478d8d]"
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+              {event.gallery.map((photo, imageIndex) => (
+                <ScrollReveal
+                  key={photo.id}
+                  className={imageIndex % 4 === 0 ? "sm:row-span-2" : ""}
+                  direction={imageIndex % 2 === 0 ? "left" : "right"}
+                  delayMs={(imageIndex % 5) * 70}
                 >
-                  {edition.year === "Archivio" ? t("events.archive") : edition.year}
-                </a>
-              ))}
-            </nav>
-
-            <div className="space-y-16 sm:space-y-24">
-              {sortedEditions.map((edition) => (
-                <section
-                  key={edition.year}
-                  id={`edition-${edition.year}`}
-                  aria-labelledby={`edition-title-${edition.year}`}
-                  className="scroll-mt-8"
-                >
-                  <div className="mb-6 flex items-center gap-5 sm:mb-8">
-                    <h3
-                      id={`edition-title-${edition.year}`}
-                      className="text-3xl font-extrabold tracking-tight sm:text-5xl"
-                    >
-                      {edition.year === "Archivio" ? t("events.archive") : edition.year}
-                    </h3>
-                    <span className="h-px flex-1 bg-[#1b1b3a]/15" />
-                    <span className="text-sm font-medium text-[#676778]">
-                      {edition.photos.length} {t("events.photoCount")}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-                    {edition.photos.map((photo, imageIndex) => (
-                      <ScrollReveal
-                        key={photo}
-                        className={
-                          imageIndex % 4 === 0 ? "sm:row-span-2" : ""
-                        }
-                        direction={imageIndex % 2 === 0 ? "left" : "right"}
-                        delayMs={(imageIndex % 5) * 70}
-                      >
-                        <figure
-                          className={`group relative h-full overflow-hidden rounded-2xl bg-[#1b1b3a]/10 shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl ${
-                            imageIndex % 4 === 0
-                              ? "aspect-[4/5]"
-                              : "aspect-[4/3]"
-                          }`}
-                        >
-                          <Image
-                            src={photo}
-                            alt={`${t(translationKeys.name)}, ${t("events.editions")} ${edition.year === "Archivio" ? t("events.archive") : edition.year}, ${t("events.photoAlt")} ${imageIndex + 1}`}
-                            fill
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw"
-                            className="object-cover transition-transform duration-700 group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#11122d]/45 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-100" />
-                          <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#11122d]/55 px-3 py-1 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 sm:bottom-5 sm:left-5 sm:px-4 sm:py-2 sm:text-sm">
-                            {t(translationKeys.name)} · {edition.year === "Archivio" ? t("events.archive") : edition.year}
-                          </figcaption>
-                        </figure>
-                      </ScrollReveal>
-                    ))}
-                  </div>
-                </section>
+                  <figure
+                    className={`group relative h-full overflow-hidden rounded-2xl bg-[#1b1b3a]/10 shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl ${
+                      imageIndex % 4 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"
+                    }`}
+                  >
+                    <Image
+                      src={directusAssetUrl(photo.directus_files_id, {
+                        width: 1200,
+                        quality: 85,
+                      })}
+                      alt={`${event.title}, ${t("events.photoAlt")} ${imageIndex + 1}`}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#11122d]/45 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-100" />
+                    <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#11122d]/55 px-3 py-1 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 sm:bottom-5 sm:left-5 sm:px-4 sm:py-2 sm:text-sm">
+                      {event.title}
+                    </figcaption>
+                  </figure>
+                </ScrollReveal>
               ))}
             </div>
 
@@ -191,10 +144,10 @@ export default function EventContent({ event }: { event: TeamEvent }) {
                 {t("events.discoverMore")}
               </p>
               <Link
-                href="/about#members-title"
+                href="/events"
                 className="mt-4 inline-flex items-center gap-2 font-bold text-[#397778] transition-colors hover:text-[#1b1b3a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#478d8d]"
               >
-                {t("events.backToStories")} <span aria-hidden="true">→</span>
+                {t("events.backToEvents")} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

@@ -1,16 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight, FaEnvelope, FaLinkedinIn } from "react-icons/fa";
-import teamContent from "./team-content.json";
 import { useTranslation } from "../../i18n/language-provider";
+import {
+  directusAssetUrl,
+  type CmsMember,
+} from "../../lib/directus-types";
 import type { TranslationKey } from "../../i18n/translations";
 
-type TeamArea = (typeof teamContent.areas)[number];
-type TeamMember = TeamArea["members"][number];
+const teamAreas = [
+  { id: "software", code: "sf" },
+  { id: "management", code: "mg" },
+  { id: "meccanica", code: "mc" },
+  { id: "elettronica", code: "el" },
+  { id: "comunicazione", code: "cm" },
+] as const;
 
-const areaNameKeys: Record<string, TranslationKey> = {
+type TeamAreaId = (typeof teamAreas)[number]["id"];
+
+const areaNameKeys: Record<TeamAreaId, TranslationKey> = {
   software: "about.areaName.software",
   management: "about.areaName.management",
   meccanica: "about.areaName.meccanica",
@@ -18,13 +28,17 @@ const areaNameKeys: Record<string, TranslationKey> = {
   comunicazione: "about.areaName.comunicazione",
 };
 
-const areaDescriptionKeys: Record<string, TranslationKey> = {
+const areaDescriptionKeys: Record<TeamAreaId, TranslationKey> = {
   software: "about.teamArea.software",
   management: "about.teamArea.management",
   meccanica: "about.teamArea.meccanica",
   elettronica: "about.teamArea.elettronica",
   comunicazione: "about.teamArea.comunicazione",
 };
+
+function memberName(member: CmsMember) {
+  return [member.name, member.surname].filter(Boolean).join(" ");
+}
 
 function initials(name: string) {
   return name
@@ -41,28 +55,34 @@ function MemberCard({
   index,
   t,
 }: {
-  member: TeamMember;
+  member: CmsMember;
   index: number;
   t: ReturnType<typeof useTranslation>["t"];
 }) {
+  const name = memberName(member);
+
   return (
     <article className="team-member-card group">
       <div className="team-member-photo relative aspect-[4/5] overflow-hidden bg-[#262647]">
-        {member.photo ? (
+        {member.picture ? (
           <Image
-            src={member.photo}
-            alt={`${t("about.area.portrait")} ${member.name}`}
+            src={directusAssetUrl(member.picture, {
+              width: 900,
+              height: 900,
+              quality: 50,
+            })}
+            alt={`${t("about.area.portrait")} ${name}`}
             fill
             sizes="(min-width: 1280px) 352px, (min-width: 768px) 40vw, 84vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
         ) : (
           <div
-            aria-label={`${t("about.area.photoUnavailable")}: ${member.name}`}
+            aria-label={`${t("about.area.photoUnavailable")}: ${name}`}
             role="img"
             className="isaac-pattern isaac-pattern-dark flex h-full items-center justify-center text-7xl font-black tracking-tight text-white/70"
           >
-            {initials(member.name)}
+            {initials(name)}
           </div>
         )}
         <div
@@ -74,11 +94,13 @@ function MemberCard({
         </span>
         <div className="absolute inset-x-5 bottom-5">
           <h3 className="text-3xl font-extrabold leading-tight tracking-tight text-white">
-            {member.name}
+            {name}
           </h3>
-          <p className="mt-2 text-sm font-semibold uppercase leading-relaxed tracking-[0.12em] text-[#a6d9cd]">
-            {member.role}
-          </p>
+          {member.role && (
+            <p className="mt-2 text-sm font-semibold uppercase leading-relaxed tracking-[0.12em] text-[#a6d9cd]">
+              {member.role}
+            </p>
+          )}
         </div>
       </div>
       <div className="flex min-h-16 items-center justify-between border border-t-0 border-white/15 bg-white/[0.04] px-5 py-3">
@@ -91,7 +113,7 @@ function MemberCard({
               href={member.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${t("about.area.linkedin")} ${member.name}`}
+              aria-label={`${t("about.area.linkedin")} ${name}`}
               className="team-member-contact"
             >
               <FaLinkedinIn aria-hidden="true" />
@@ -100,7 +122,7 @@ function MemberCard({
           {member.email && (
             <a
               href={`mailto:${member.email}`}
-              aria-label={`${t("about.area.email")} ${member.name}`}
+              aria-label={`${t("about.area.email")} ${name}`}
               className="team-member-contact"
             >
               <FaEnvelope aria-hidden="true" />
@@ -112,14 +134,21 @@ function MemberCard({
   );
 }
 
-export function TeamAreas() {
+export function TeamAreas({ members }: { members: CmsMember[] }) {
   const { t } = useTranslation();
   const [activeAreaIndex, setActiveAreaIndex] = useState(0);
   const [firstVisibleMember, setFirstVisibleMember] = useState(1);
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
-  const activeArea = teamContent.areas[activeAreaIndex];
+  const activeArea = teamAreas[activeAreaIndex];
+  const areaMembers = useMemo(
+    () =>
+      members
+        .filter((member) => member.field.split(/\s+/).includes(activeArea.code))
+        .toSorted((first, second) => first.priority - second.priority),
+    [activeArea.code, members],
+  );
   const activeAreaName = t(areaNameKeys[activeArea.id]);
 
   const updateGalleryControls = useCallback(() => {
@@ -137,11 +166,11 @@ export function TeamAreas() {
     );
     setFirstVisibleMember(
       Math.min(
-        activeArea.members.length,
+        areaMembers.length,
         Math.floor(gallery.scrollLeft / cardStep) + 1,
       ),
     );
-  }, [activeArea.members.length]);
+  }, [areaMembers.length]);
 
   useEffect(() => {
     galleryRef.current?.scrollTo({ left: 0 });
@@ -187,7 +216,7 @@ export function TeamAreas() {
           className="team-area-tabs flex gap-2 overflow-x-auto border-y border-white/15 py-4"
           role="tablist"
         >
-          {teamContent.areas.map((area, index) => {
+          {teamAreas.map((area, index) => {
             const isActive = index === activeAreaIndex;
 
             return (
@@ -201,7 +230,7 @@ export function TeamAreas() {
                 aria-controls="team-area-panel"
                 onClick={() => setActiveAreaIndex(index)}
                 onKeyDown={(event) => {
-                  const lastIndex = teamContent.areas.length - 1;
+                  const lastIndex = teamAreas.length - 1;
                   let nextIndex = index;
 
                   if (event.key === "ArrowRight") {
@@ -220,7 +249,7 @@ export function TeamAreas() {
                   setActiveAreaIndex(nextIndex);
                   document
                     .getElementById(
-                      `team-area-tab-${teamContent.areas[nextIndex].id}`,
+                      `team-area-tab-${teamAreas[nextIndex].id}`,
                     )
                     ?.focus();
                 }}
@@ -251,14 +280,14 @@ export function TeamAreas() {
               {t(areaDescriptionKeys[activeArea.id])}
             </p>
             <p className="whitespace-nowrap text-sm font-semibold uppercase tracking-[0.14em] text-[#a6d9cd]">
-              {String(activeArea.members.length).padStart(2, "0")} {t("about.area.people")}
+              {String(areaMembers.length).padStart(2, "0")} {t("about.area.people")}
             </p>
           </div>
 
           <div className="mb-4 flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
               {t("about.area.members")} · {String(firstVisibleMember).padStart(2, "0")} /{" "}
-              {String(activeArea.members.length).padStart(2, "0")}
+              {String(areaMembers.length).padStart(2, "0")}
             </p>
             <div className="flex gap-2">
               <button
@@ -290,9 +319,9 @@ export function TeamAreas() {
             tabIndex={0}
             onScroll={updateGalleryControls}
           >
-            {activeArea.members.map((member, index) => (
+            {areaMembers.map((member, index) => (
               <MemberCard
-                key={`${activeArea.id}-${member.name}`}
+                key={`${activeArea.id}-${member.id}`}
                 member={member}
                 index={index}
                 t={t}

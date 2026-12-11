@@ -5,22 +5,48 @@ import { Footer } from "./components/footer/footer";
 import { Robots } from "./components/robots/robots";
 import { SponsorList } from "./components/sponsor_list/sponsor_list";
 import { ScrollReveal } from "./components/shared/ScrollReveal/scroll_reveal";
+import {
+  getEvents,
+  getProjects,
+  getSponsors,
+} from "./lib/directus";
+import { directusAssetUrl } from "./lib/directus-types";
 
-export default function Home() {
+export default async function Home() {
+  const [projects, events, sponsors] = await Promise.all([
+    getProjects(),
+    getEvents(),
+    getSponsors(),
+  ]);
+  const mk2 = projects.find((project) => /mk2/i.test(project.title));
+
+  if (!mk2) {
+    throw new Error("Directus did not return the RESE.Q MK2 project");
+  }
+
+  const mk2Cover = mk2.gallery[0]?.directus_files_id;
+
   return (
     <>
-      <HubJumbo />
+      <HubJumbo
+        backgroundVideo={mk2.video ? directusAssetUrl(mk2.video) : undefined}
+        backgroundPoster={
+          mk2Cover
+            ? directusAssetUrl(mk2Cover, { width: 1920, quality: 80 })
+            : undefined
+        }
+      />
       <ScrollReveal>
-        <Robots />
+        <Robots projects={projects} />
       </ScrollReveal>
       <ScrollReveal direction="right">
         <Divisions />
       </ScrollReveal>
       <ScrollReveal direction="left">
-        <EventsSection />
+        <EventsSection events={events} />
       </ScrollReveal>
       <ScrollReveal direction="zoom">
-        <SponsorList />
+        <SponsorList sponsors={sponsors} />
       </ScrollReveal>
       <Footer />
     </>

@@ -5,41 +5,28 @@ import Link from "next/link";
 import { Footer } from "../components/footer/footer";
 import { MyNavbar } from "../components/hubjumbo/components/navbar/navbar";
 import { ScrollReveal } from "../components/shared/ScrollReveal/scroll_reveal";
-import { EventOrbit } from "./components/event-orbit";
-import { teamEvents } from "./team-events";
 import { useTranslation } from "../i18n/language-provider";
-import { getEventTranslationKeys } from "./event-translations";
+import { type CmsEvent, directusAssetUrl, getEventSlug } from "../lib/directus-types";
+import { EventOrbit } from "./components/event-orbit";
 
-const eventEditions = teamEvents
-  .flatMap((event) =>
-    event.editions.map((edition) => ({
-      event,
-      edition,
+export default function EventsContent({ events }: { events: CmsEvent[] }) {
+  const { t, language } = useTranslation();
+  const eventPhotos = events.flatMap((event) =>
+    event.gallery.map((image) => ({
+      image: directusAssetUrl(image.directus_files_id, {
+        width: 720,
+        quality: 75,
+      }),
+      title: event.title,
     })),
-  )
-  .toSorted((first, second) => {
-    const firstYear = Number.parseInt(first.edition.year, 10);
-    const secondYear = Number.parseInt(second.edition.year, 10);
-
-    if (Number.isNaN(firstYear)) return 1;
-    if (Number.isNaN(secondYear)) return -1;
-    return secondYear - firstYear;
-  });
-
-export default function EventsContent() {
-  const { t } = useTranslation();
-  const eventPhotos = teamEvents.flatMap((event) =>
-    event.editions.flatMap((edition) =>
-      edition.photos.map((image) => ({
-        image,
-        title: `${t(getEventTranslationKeys(event.slug).name)}, ${edition.year}`,
-      })),
-    ),
   );
-  const heroCollage = Array.from({ length: 24 }, (_, index) => {
-    const photoIndex = Math.floor((index * eventPhotos.length) / 24);
-    return eventPhotos[photoIndex];
-  });
+  const heroCollage =
+    eventPhotos.length > 0
+      ? Array.from({ length: 24 }, (_, index) => {
+          const photoIndex = Math.floor((index * eventPhotos.length) / 24);
+          return eventPhotos[photoIndex];
+        })
+      : [];
 
   return (
     <section id="eventi">
@@ -60,7 +47,6 @@ export default function EventsContent() {
                 {t("events.heroText")}
               </p>
             </div>
-
           </div>
         </section>
 
@@ -83,13 +69,16 @@ export default function EventsContent() {
             </header>
 
             <div className="space-y-8 sm:space-y-12">
-              {eventEditions.map(({ event, edition }, index) => {
-                const photos = edition.photos.slice(0, 3);
-                const editionAnchor = `edition-${edition.year}`;
+              {events.map((event, index) => {
+                const photos = event.gallery.slice(0, 3);
+                const description =
+                  language === "it"
+                    ? event.description_ita || event.description_eng
+                    : event.description_eng || event.description_ita;
 
                 return (
                   <ScrollReveal
-                    key={`${event.slug}-${edition.year}`}
+                    key={event.id}
                     direction={index % 2 === 0 ? "left" : "right"}
                     delayMs={(index % 4) * 90}
                   >
@@ -101,7 +90,7 @@ export default function EventsContent() {
                       >
                         {photos.map((photo, photoIndex) => (
                           <div
-                            key={photo}
+                            key={photo.id}
                             className={`relative overflow-hidden rounded-2xl bg-[#1b1b3a]/10 ${
                               photoIndex === 0 || photos.length === 2
                                 ? "row-span-2"
@@ -109,8 +98,11 @@ export default function EventsContent() {
                             } ${photos.length === 1 ? "col-span-2" : ""}`}
                           >
                             <Image
-                              src={photo}
-                              alt={`${t(getEventTranslationKeys(event.slug).name)}, ${edition.year}, ${t("events.photoAlt")} ${photoIndex + 1}`}
+                              src={directusAssetUrl(
+                                photo.directus_files_id,
+                                { width: 1000, quality: 80 },
+                              )}
+                              alt={`${event.title}, ${t("events.photoAlt")} ${photoIndex + 1}`}
                               fill
                               sizes="(min-width: 1024px) 25vw, 100vw"
                               className="object-cover transition-transform duration-700 hover:scale-105"
@@ -121,26 +113,29 @@ export default function EventsContent() {
 
                       <div className="flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12 lg:px-14">
                         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#478d8d]">
-                          {t(getEventTranslationKeys(event.slug).category)}
+                          {t("events.kicker")}
                         </p>
                         <h3 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-                          {t(getEventTranslationKeys(event.slug).name)}
+                          {event.title}
                         </h3>
                         <p className="mt-2 text-lg font-semibold text-[#676778]">
-                          {edition.year}
+                          {event.date.slice(0, 4)}
                         </p>
-                        <p className="mt-5 text-base leading-relaxed text-[#4f4f60] sm:text-lg">
-                          {t(getEventTranslationKeys(event.slug).description)}
-                        </p>
+                        {description && (
+                          <p className="mt-5 text-base leading-relaxed text-[#4f4f60] sm:text-lg">
+                            {description}
+                          </p>
+                        )}
                         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                           <span className="text-sm font-medium text-[#676778]">
-                            {edition.photos.length} {t("events.photoCount")}
+                            {event.gallery.length} {t("events.photoCount")}
                           </span>
                           <Link
-                            href={`/events/${event.slug}#${editionAnchor}`}
+                            href={`/events/${getEventSlug(event)}`}
                             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#1b1b3a] px-5 py-2.5 font-semibold text-white transition-colors hover:bg-[#397778] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#397778]"
                           >
-                            {t("events.viewPhotos")} <span aria-hidden="true">→</span>
+                            {t("events.viewPhotos")}{" "}
+                            <span aria-hidden="true">→</span>
                           </Link>
                         </div>
                       </div>

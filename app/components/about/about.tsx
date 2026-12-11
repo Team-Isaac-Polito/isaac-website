@@ -8,6 +8,7 @@ import { IsaacButton } from "../shared/IsaacButton/isaac_button";
 import { FaArrowDown } from "react-icons/fa";
 import { TeamAreas } from "./team-areas";
 import { useTranslation } from "../../i18n/language-provider";
+import type { CmsMember } from "../../lib/directus-types";
 
 const milestones = [
   { year: "2002", key: "about.milestone.2002" },
@@ -17,7 +18,7 @@ const milestones = [
   { year: "2024", key: "about.milestone.2024" },
 ] as const;
 
-export function AboutPage() {
+export function AboutPage({ members }: { members: CmsMember[] }) {
   const { t } = useTranslation();
   const [activeMilestone, setActiveMilestone] = useState(0);
 
@@ -194,7 +195,7 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-      <TeamAreas />
+      <TeamAreas members={members} />
     </main>
   );
 }

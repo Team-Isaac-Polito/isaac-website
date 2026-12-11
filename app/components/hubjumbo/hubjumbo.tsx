@@ -1,11 +1,18 @@
 "use client";
 
+import Image from "next/image";
 import { IsaacButton } from "../shared/IsaacButton/isaac_button";
 import { Socials } from "./components";
 import { MyNavbar } from "./components/navbar/navbar";
 import { useTranslation } from "../../i18n/language-provider";
 
-export function HubJumbo() {
+export function HubJumbo({
+  backgroundVideo,
+  backgroundPoster,
+}: {
+  backgroundVideo?: string;
+  backgroundPoster?: string;
+}) {
   const { t } = useTranslation();
 
   return (
@@ -44,18 +51,29 @@ export function HubJumbo() {
         aria-hidden="true"
         className="isaac-pattern isaac-pattern-dark pointer-events-none absolute inset-0 z-[15] opacity-30"
       />
-      <video
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/site/home/hero.png"
-      >
-        <source src="/video/reseq_mk2_makerfaire.mp4" type="video/mp4" />
-      </video>
+      {backgroundVideo ? (
+        <video
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={backgroundPoster}
+        >
+          <source src={backgroundVideo} type="video/mp4" />
+        </video>
+      ) : backgroundPoster ? (
+        <Image
+          src={backgroundPoster}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none object-cover"
+        />
+      ) : null}
     </section>
   );
 }
