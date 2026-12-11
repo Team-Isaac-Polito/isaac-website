@@ -68,7 +68,7 @@ export function Footer() {
         </div>
         <hr className="my-6 border-white/20" />
         <p className="text-sm text-white/75">
-          © 2027 Team ISAAC. {t("footer.rights")}
+          © {new Date().getFullYear()} Team ISAAC. {t("footer.rights")}
         </p>
       </div>
     </footer>
