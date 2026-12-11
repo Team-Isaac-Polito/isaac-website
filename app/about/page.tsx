@@ -3,9 +3,9 @@ import { Footer } from "../components/footer/footer";
 import { AboutPage } from "../components/about/about";
 
 export const metadata: Metadata = {
-  title: "About | Team Isaac",
+  title: "About | Team USAAC",
   description:
-    "Scopri il Team Isaac del Politecnico di Torino, la sua storia e le persone che costruiscono i nostri robot.",
+    "Scopri il Team ISAAC del Politecnico di Torino, la sua storia e le persone che costruiscono i nostri robot.",
 };
 
 export default function About() {

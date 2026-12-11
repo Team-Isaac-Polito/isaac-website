@@ -4,9 +4,27 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FaArrowLeft, FaArrowRight, FaEnvelope, FaLinkedinIn } from "react-icons/fa";
 import teamContent from "./team-content.json";
+import { useTranslation } from "../../i18n/language-provider";
+import type { TranslationKey } from "../../i18n/translations";
 
 type TeamArea = (typeof teamContent.areas)[number];
 type TeamMember = TeamArea["members"][number];
+
+const areaNameKeys: Record<string, TranslationKey> = {
+  software: "about.areaName.software",
+  management: "about.areaName.management",
+  meccanica: "about.areaName.meccanica",
+  elettronica: "about.areaName.elettronica",
+  comunicazione: "about.areaName.comunicazione",
+};
+
+const areaDescriptionKeys: Record<string, TranslationKey> = {
+  software: "about.teamArea.software",
+  management: "about.teamArea.management",
+  meccanica: "about.teamArea.meccanica",
+  elettronica: "about.teamArea.elettronica",
+  comunicazione: "about.teamArea.comunicazione",
+};
 
 function initials(name: string) {
   return name
@@ -21,9 +39,11 @@ function initials(name: string) {
 function MemberCard({
   member,
   index,
+  t,
 }: {
   member: TeamMember;
   index: number;
+  t: ReturnType<typeof useTranslation>["t"];
 }) {
   return (
     <article className="team-member-card group">
@@ -31,14 +51,14 @@ function MemberCard({
         {member.photo ? (
           <Image
             src={member.photo}
-            alt={`Ritratto di ${member.name}`}
+            alt={`${t("about.area.portrait")} ${member.name}`}
             fill
             sizes="(min-width: 1280px) 352px, (min-width: 768px) 40vw, 84vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
         ) : (
           <div
-            aria-label={`Foto non disponibile: ${member.name}`}
+            aria-label={`${t("about.area.photoUnavailable")}: ${member.name}`}
             role="img"
             className="isaac-pattern isaac-pattern-dark flex h-full items-center justify-center text-7xl font-black tracking-tight text-white/70"
           >
@@ -71,7 +91,7 @@ function MemberCard({
               href={member.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Profilo LinkedIn di ${member.name}`}
+              aria-label={`${t("about.area.linkedin")} ${member.name}`}
               className="team-member-contact"
             >
               <FaLinkedinIn aria-hidden="true" />
@@ -80,7 +100,7 @@ function MemberCard({
           {member.email && (
             <a
               href={`mailto:${member.email}`}
-              aria-label={`Scrivi a ${member.name}`}
+              aria-label={`${t("about.area.email")} ${member.name}`}
               className="team-member-contact"
             >
               <FaEnvelope aria-hidden="true" />
@@ -93,12 +113,14 @@ function MemberCard({
 }
 
 export function TeamAreas() {
+  const { t } = useTranslation();
   const [activeAreaIndex, setActiveAreaIndex] = useState(0);
   const [firstVisibleMember, setFirstVisibleMember] = useState(1);
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
   const galleryRef = useRef<HTMLDivElement>(null);
   const activeArea = teamContent.areas[activeAreaIndex];
+  const activeAreaName = t(areaNameKeys[activeArea.id]);
 
   const updateGalleryControls = useCallback(() => {
     const gallery = galleryRef.current;
@@ -146,23 +168,22 @@ export function TeamAreas() {
         <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-[#73b9b4]">
-              Una squadra, tante competenze
+              {t("about.areasKicker")}
             </p>
             <h2
               id="members-title"
               className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl"
             >
-              Le aree del team
+              {t("about.areasTitle")}
             </h2>
           </div>
           <p className="max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-            Dalla progettazione del robot a tutto ciò che serve per far
-            funzionare un team: scegli un’area e incontra chi la porta avanti.
+            {t("about.areasIntro")}
           </p>
         </div>
 
         <div
-          aria-label="Aree del Team Isaac"
+          aria-label={t("about.areasTitle")}
           className="team-area-tabs flex gap-2 overflow-x-auto border-y border-white/15 py-4"
           role="tablist"
         >
@@ -210,7 +231,7 @@ export function TeamAreas() {
                 <span className="font-mono text-xs opacity-65">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span>{area.name}</span>
+                <span>{t(areaNameKeys[area.id])}</span>
               </button>
             );
           })}
@@ -227,22 +248,22 @@ export function TeamAreas() {
               aria-live="polite"
               className="max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg"
             >
-              {activeArea.description}
+              {t(areaDescriptionKeys[activeArea.id])}
             </p>
             <p className="whitespace-nowrap text-sm font-semibold uppercase tracking-[0.14em] text-[#a6d9cd]">
-              {String(activeArea.members.length).padStart(2, "0")} persone
+              {String(activeArea.members.length).padStart(2, "0")} {t("about.area.people")}
             </p>
           </div>
 
           <div className="mb-4 flex items-center justify-between">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">
-              Membri · {String(firstVisibleMember).padStart(2, "0")} /{" "}
+              {t("about.area.members")} · {String(firstVisibleMember).padStart(2, "0")} /{" "}
               {String(activeArea.members.length).padStart(2, "0")}
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
-                aria-label="Mostra i membri precedenti"
+                aria-label={t("about.area.previous")}
                 disabled={!canScrollPrevious}
                 onClick={() => scrollGallery(-1)}
                 className="team-gallery-control"
@@ -251,7 +272,7 @@ export function TeamAreas() {
               </button>
               <button
                 type="button"
-                aria-label="Mostra i membri successivi"
+                aria-label={t("about.area.next")}
                 disabled={!canScrollNext}
                 onClick={() => scrollGallery(1)}
                 className="team-gallery-control"
@@ -265,7 +286,7 @@ export function TeamAreas() {
             ref={galleryRef}
             className="team-members-track flex gap-5 overflow-x-auto pb-5"
             role="region"
-            aria-label={`Membri dell'area ${activeArea.name}`}
+            aria-label={`${t("about.area.members")} ${activeAreaName}`}
             tabIndex={0}
             onScroll={updateGalleryControls}
           >
@@ -274,6 +295,7 @@ export function TeamAreas() {
                 key={`${activeArea.id}-${member.name}`}
                 member={member}
                 index={index}
+                t={t}
               />
             ))}
           </div>

@@ -1,20 +1,26 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
 import { ScrollReveal } from "../shared/ScrollReveal/scroll_reveal";
+import { useTranslation } from "../../i18n/language-provider";
 
 const robots = [
   {
-    name: "Rese.q MK1",
+    name: "RESE.Q MK1",
     image: "/robot/reseq-mk1.png",
-    href: "/projects",
+    href: "/projects#mk1",
   },
   {
-    name: "Rese.q MK2",
+    name: "RESE.Q MK2",
     image: "/robot/reseq-mk2.jpg",
-    href: "/projects",
+    href: "/projects#mk2",
   },
 ];
 
 export function Robots() {
+  const { t } = useTranslation();
+
   return (
     <section
       id="robot"
@@ -24,32 +30,29 @@ export function Robots() {
       <div className="mx-auto max-w-6xl">
         <h2
           id="robots-title"
-          className="text-center text-2xl font-bold tracking-tight"
+          className="text-center text-4xl tracking-tight sm:text-5xl"
         >
-          I nostri robot
+          {t("home.robots.title")}
         </h2>
         <p className="mx-auto mt-3 max-w-4xl text-center text-lg leading-relaxed text-gray-700 sm:mt-7 sm:text-lg">
-          Costruiamo robot per le operazioni di ricerca e soccorso. Scopri i
-          nostri modelli.
+          {t("home.robots.description")}
         </p>
 
-        <div className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-2">
-          {robots.map((robot, index) => (
+        <div className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          {robots.map((robot) => (
             <ScrollReveal
               key={robot.name}
-              direction={index === 0 ? "left" : "right"}
-              delayMs={index * 120}
+              className="w-full"
+              direction="up"
             >
-              <a
+              <Link
                 href={robot.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${robot.name}, si apre in una nuova scheda`}
-                className="group relative block aspect-[2/1] overflow-hidden rounded-2xl bg-slate-900 shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#397778]"
+                aria-label={`${robot.name} · ${t("projects.discover")}`}
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#397778]"
               >
                 <Image
                   src={robot.image}
-                  alt={robot.name}
+                  alt=""
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -70,7 +73,7 @@ export function Robots() {
                     className="h-6 w-6"
                   >
                     <path
-                      d="M7 17 17 7M8 7h9v9"
+                      d="M5 12h14m-6-6 6 6-6 6"
                       stroke="currentColor"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -81,7 +84,7 @@ export function Robots() {
                 <span className="absolute bottom-5 left-5 text-2xl font-bold text-white drop-shadow sm:bottom-7 sm:left-7 sm:text-3xl">
                   {robot.name}
                 </span>
-              </a>
+              </Link>
             </ScrollReveal>
           ))}
         </div>

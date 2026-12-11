@@ -34,7 +34,7 @@ export const teamEvents: TeamEvent[] = [
     title: "Maker Faire",
     category: "Idee che diventano cose",
     description:
-      "La Maker Faire è il grande appuntamento dedicato a creatività, tecnologia e innovazione. Per il Team Isaac è l’occasione di incontrare curiosi e appassionati, mostrare i robot dal vivo e raccontare come nascono i nostri progetti.",
+      "La Maker Faire è il grande appuntamento dedicato a creatività, tecnologia e innovazione. Per il Team ISAAC è l’occasione di incontrare curiosi e appassionati, mostrare i robot dal vivo e raccontare come nascono i nostri progetti.",
     heroImage: "/maker_faire/2022/maker_faire_2022.jpeg",
     editions: [
       edition("2022", "maker-faire-2022", 4),

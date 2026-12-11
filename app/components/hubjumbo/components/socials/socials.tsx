@@ -1,5 +1,5 @@
 import { ReactElement } from "react";
-import { FaLinkedin, FaGithub, FaInstagram } from "react-icons/fa";
+import { FaLinkedin, FaGithub, FaInstagram, FaYoutube } from "react-icons/fa";
 
 interface SocialProps {
     name: string,
@@ -12,6 +12,7 @@ export function Socials() {
     { name: "LinkedIn", href: "https://it.linkedin.com/company/team-isaac-polito", icon: <FaLinkedin /> },
     { name: "GitHub", href: "https://github.com/Team-Isaac-Polito", icon: <FaGithub /> },
     { name: "Instagram", href: "https://www.instagram.com/team_isaac_polito/", icon: <FaInstagram /> },
+    { name: "YouTube", href: "https://www.youtube.com/@TeamIsaacPoliTo", icon: <FaYoutube /> },
   ];
 
   return (

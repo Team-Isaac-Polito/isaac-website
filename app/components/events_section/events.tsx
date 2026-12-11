@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
 import { IsaacButton } from "../shared/IsaacButton/isaac_button";
+import { useTranslation } from "../../i18n/language-provider";
 
 export function EventsSection() {
+  const { t } = useTranslation();
   const eventImages = [
     "/maker_faire/2022/maker_faire_2022.jpeg",
     "/robocup/2025/robocup_brazil.jpg",
@@ -19,8 +22,8 @@ export function EventsSection() {
       className="isaac-pattern relative isolate flex min-h-[38rem] scroll-mt-8 items-center justify-center overflow-hidden bg-white px-4 py-16 text-gray-900 sm:min-h-[44rem] sm:px-6 sm:py-24"
     >
       <div
-        id="eventi-galleria"
-        aria-label="Foto degli eventi del Team Isaac"
+      id="eventi-galleria"
+      aria-label={t("events.photoGalleryAlt")}
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
         {eventImages.map((image, index) => (
@@ -55,15 +58,14 @@ export function EventsSection() {
       <div className="relative z-10 w-full max-w-2xl rounded-3xl bg-white px-6 py-10 text-center shadow-xl sm:px-12 sm:py-12">
         <h2
           id="events-title"
-          className="text-2xl font-bold tracking-tight"
+          className="text-4xl tracking-tight sm:text-5xl"
         >
-          Eventi
+          {t("home.events.title")}
         </h2>
-        <p className="mx-auto my-4 max-w-xl text-base leading-relaxed text-gray-700 sm:text-xl">
-          Organizziamo fiere, dimostrazioni e incontri per condividere i nostri
-          progetti di robotica e incontrare chi, come noi, ama l’innovazione.
+        <p className="mx-auto my-4 max-w-xl text-lg leading-relaxed text-gray-700 sm:text-xl">
+          {t("home.events.description")}
         </p>
-        <IsaacButton text="Scopri gli eventi" href="/events" />
+        <IsaacButton text={t("home.events.cta")} href="/events" />
       </div>
     </section>
   );

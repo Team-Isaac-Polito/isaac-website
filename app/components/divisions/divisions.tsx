@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "../../i18n/language-provider";
 
 const divisions = [
   {
@@ -41,8 +42,38 @@ const divisions = [
 ];
 
 export function Divisions() {
+  const { language, t } = useTranslation();
   const [activeDivisionIndex, setActiveDivisionIndex] = useState(0);
   const activeDivision = divisions[activeDivisionIndex];
+  const divisionNames = {
+    Software: "Software",
+    Management: "Management",
+    Meccanica: language === "en" ? "Mechanics" : "Meccanica",
+    Elettronica: language === "en" ? "Electronics" : "Elettronica",
+    Comunicazione: language === "en" ? "Communications" : "Comunicazione",
+  };
+  const descriptions = {
+    Software: language === "en"
+      ? "We give robots intelligence: we develop the software connecting sensors, algorithms and actuators, turning data into decisions and movement."
+      : divisions[0].description,
+    Management: language === "en"
+      ? "We coordinate activities and turn ideas into real projects. We organise work, manage partnerships and bring the team together."
+      : divisions[1].description,
+    Meccanica: language === "en"
+      ? "We design and build the robot structure. From CAD modelling to prototyping, we choose solutions and materials suited to each mission."
+      : divisions[2].description,
+    Elettronica: language === "en"
+      ? "We design circuits and integrate the robot's hardware. Sensors, actuators and power systems work together reliably."
+      : divisions[3].description,
+    Comunicazione: language === "en"
+      ? "We share the team's story and projects, managing our online presence and meeting the public at fairs, events and demonstrations."
+      : divisions[4].description,
+  };
+  const visibleName = divisionNames[activeDivision.name as keyof typeof divisionNames];
+  const introText =
+    language === "en"
+      ? "From mechanics to software, each area contributes to our robots."
+      : t("home.divisions.description");
 
   return (
     <section
@@ -53,19 +84,18 @@ export function Divisions() {
       <div className="mx-auto max-w-6xl">
         <h2
           id="divisions-title"
-          className="mb-3 text-center text-2xl font-bold tracking-tight sm:text-3xl"
+          className="mb-3 text-center text-4xl tracking-tight sm:text-5xl"
         >
-          Le nostre divisioni
+          {t("home.divisions.title")}
         </h2>
-        <p className="mx-auto mb-10 max-w-2xl text-center leading-relaxed text-gray-600 sm:mb-14">
-          Cinque competenze diverse, una squadra sola: scopri come ogni area
-          contribuisce a costruire i nostri robot.
+        <p className="mx-auto mb-10 max-w-2xl text-center text-lg leading-relaxed text-gray-600 sm:mb-14 sm:text-xl">
+          {introText}
         </p>
 
         <div className="grid gap-8 md:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.5fr)] md:items-center md:gap-12">
           <div
             role="group"
-            aria-label="Seleziona un'area del team"
+            aria-label={t("home.divisions.select")}
             className="flex flex-col gap-2"
           >
             {divisions.map((division, index) => {
@@ -89,7 +119,7 @@ export function Divisions() {
                     >
                       {division.number}
                     </span>
-                    {division.name}
+                    {divisionNames[division.name as keyof typeof divisionNames]}
                   </span>
                 </button>
               );
@@ -109,28 +139,15 @@ export function Divisions() {
             </span>
             <div className="relative">
               <p className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-[#73b9b4]">
-                Area {activeDivision.number} · Team Isaac
+                {t("home.divisions.area")} {activeDivision.number} · Team ISAAC
               </p>
               <h3 className="text-3xl font-bold tracking-tight sm:text-5xl">
-                {activeDivision.name}
+                {visibleName}
               </h3>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-                {activeDivision.description}
+                {descriptions[activeDivision.name as keyof typeof descriptions]}
               </p>
             </div>
-            <ul
-              aria-label={`Competenze dell'area ${activeDivision.name}`}
-              className="relative mt-8 flex flex-wrap gap-2"
-            >
-              {activeDivision.focus.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white/90"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

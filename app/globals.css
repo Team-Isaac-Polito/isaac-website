@@ -10,7 +10,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-raleway);
+  --font-display: var(--font-staatliches);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -23,8 +24,12 @@
 
 body, html {
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-raleway), Arial, Helvetica, sans-serif;
   scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-staatliches), sans-serif;
 }
 
 @keyframes event-enter {

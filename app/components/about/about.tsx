@@ -7,34 +7,18 @@ import { ScrollReveal } from "../shared/ScrollReveal/scroll_reveal";
 import { IsaacButton } from "../shared/IsaacButton/isaac_button";
 import { FaArrowDown } from "react-icons/fa";
 import { TeamAreas } from "./team-areas";
+import { useTranslation } from "../../i18n/language-provider";
 
 const milestones = [
-  {
-    year: "2002",
-    description:
-      "Nasce il Team ISAAC! Isaac è un robot umanoide sviluppato con l’obiettivo di migliorare la comprensione dei bipedi.",
-  },
-  {
-    year: "2004",
-    description:
-      "Il secondo prototipo di robot umanoide viene presentato alla RoboCup di Osaka. I primi test mettono in evidenza una solida architettura elettronica e meccanica.",
-  },
-  {
-    year: "2017",
-    description:
-      "Un nuovo inizio: il Team ISAAC si trasferisce al DIMEAS, sotto la supervisione del professor Giuseppe Quaglia, e si dedica alla robotica per la ricerca e il soccorso.",
-  },
-  {
-    year: "2021",
-    description: "Nasce RESE.Q MK1, il primo robot del team dedicato alle operazioni di ricerca e soccorso.",
-  },
-  {
-    year: "2024",
-    description: "Nasce RESE.Q MK2, la nuova evoluzione dei robot del Team ISAAC.",
-  },
-];
+  { year: "2002", key: "about.milestone.2002" },
+  { year: "2004", key: "about.milestone.2004" },
+  { year: "2017", key: "about.milestone.2017" },
+  { year: "2021", key: "about.milestone.2021" },
+  { year: "2024", key: "about.milestone.2024" },
+] as const;
 
 export function AboutPage() {
+  const { t } = useTranslation();
   const [activeMilestone, setActiveMilestone] = useState(0);
 
   return (
@@ -58,19 +42,16 @@ export function AboutPage() {
           className="relative z-10 mx-auto w-full max-w-7xl"
         >
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.28em] text-[#73b9b4] sm:text-base">
-            Politecnico di Torino · dal 2002
+            {t("about.kicker")}
           </p>
           <h1 className="max-w-4xl text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-7xl lg:text-8xl">
-            Persone,
-            <br />
-            idee, robot.
+            {t("about.title")}
           </h1>
           <p className="my-7 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-2xl">
-            Siamo un team di studenti appassionati di robotica, uniti dalla
-            voglia di progettare tecnologie che possano fare la differenza.
+            {t("about.intro")}
           </p>
           <IsaacButton
-            text="Scopri il progetto"
+            text={t("about.project")}
             href="#divisioni"
             icon={<FaArrowDown />}
             className="isaac-cta--projects"
@@ -86,18 +67,18 @@ export function AboutPage() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-[#478d8d]">
-              Su di noi
+              {t("about.us")}
             </p>
             <h2
               id="about-title"
               className="max-w-2xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl"
             >
-              La robotica prende forma quando le persone lavorano insieme.
+              {t("about.heading")}
             </h2>
             <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl bg-[#1b1b3a]/10">
               <Image
                 src="/site/about/about-us.png"
-                alt="I membri del Team Isaac lavorano a un robot"
+                alt={t("about.imageAlt")}
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
@@ -106,20 +87,15 @@ export function AboutPage() {
           </div>
           <div className="space-y-5 text-base leading-relaxed text-[#4b4b5b] sm:text-lg">
             <p>
-              Siamo un team studentesco del Politecnico di Torino, formato da
-              studenti con percorsi e competenze diverse. Il team è seguito dal
-              professor Giuseppe Quaglia.
+              {t("about.paragraph1")}
             </p>
             <p>
-              Il nostro obiettivo principale è sviluppare robot innovativi per
-              le attività di ricerca e soccorso, contribuendo all’avanzamento
-              della robotica SAR e alla sicurezza delle operazioni di
-              salvataggio.
+              {t("about.paragraph2")}
             </p>
             <ul className="space-y-2">
-              <li>+ Condividere competenze e imparare facendo.</li>
-              <li>+ Costruire robot utili alla società.</li>
-              <li>+ Raccontare la robotica in eventi e dimostrazioni.</li>
+              <li>+ {t("about.value1")}</li>
+              <li>+ {t("about.value2")}</li>
+              <li>+ {t("about.value3")}</li>
             </ul>
           </div>
         </div>
@@ -127,8 +103,8 @@ export function AboutPage() {
         <div className="mx-auto mt-16 grid max-w-7xl grid-cols-1 border-y border-[#1b1b3a]/15 sm:grid-cols-3">
           {[
             { value: "2", label: "Robot" },
-            { value: "+30", label: "Membri" },
-            { value: "+20", label: "Anni di storia" },
+            { value: "+30", label: t("about.stat.members") },
+            { value: "+20", label: t("about.stat.years") },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -153,24 +129,23 @@ export function AboutPage() {
           <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-[#73b9b4]">
-                Una storia in movimento
+                {t("about.historyKicker")}
               </p>
               <h2
                 id="history-title"
                 className="text-4xl font-bold uppercase tracking-tight sm:text-6xl"
               >
-                La nostra storia
+                {t("about.historyTitle")}
               </h2>
             </div>
             <p className="max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
-              Dalla ricerca sui robot umanoidi alle tecnologie per le missioni
-              di soccorso: ogni tappa apre una nuova strada.
+              {t("about.historyIntro")}
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Seleziona un anno della storia del team"
+            aria-label={t("about.selectYear")}
             className="relative grid grid-cols-5 gap-2 border-y border-white/20 py-5 sm:gap-5 sm:py-7"
           >
             <div
@@ -214,7 +189,7 @@ export function AboutPage() {
               {milestones[activeMilestone].year}
             </p>
             <p className="text-xl leading-relaxed text-white/90 sm:text-2xl">
-              {milestones[activeMilestone].description}
+              {t(milestones[activeMilestone].key)}
             </p>
           </div>
         </div>
