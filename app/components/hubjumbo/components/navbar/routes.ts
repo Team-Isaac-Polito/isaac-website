@@ -19,4 +19,9 @@ export const navRoutes = [
     title: "nav.events",
     path: "/events",
   },
+  {
+    id: 4,
+    title: "nav.contact",
+    path: "/contact",
+  },
 ] as const;
