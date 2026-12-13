@@ -267,14 +267,6 @@ export default function ProjectsContent({
             <div className="mt-5">
               <Socials />
             </div>
-            <IsaacButton
-              text={t("projects.github")}
-              href="https://github.com/Team-Isaac-Polito"
-              target="_blank"
-              rel="noopener noreferrer"
-              icon={<FaGithub size={20} />}
-              className="isaac-cta--light"
-            />
           </ScrollReveal>
         </section>
       </main>
