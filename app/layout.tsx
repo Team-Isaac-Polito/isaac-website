@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Raleway, Staatliches } from "next/font/google";
+import { Raleway, Staatliches } from "next/font/google";
 import { LanguageProvider } from "./i18n/language-provider";
 import "./globals.css";
 
@@ -14,10 +14,6 @@ const staatliches = Staatliches({
   weight: "400",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Team ISAAC",
@@ -29,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="it"
       data-scroll-behavior="smooth"
-      className={`${raleway.variable} ${staatliches.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${raleway.variable} ${staatliches.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <LanguageProvider>{children}</LanguageProvider>
