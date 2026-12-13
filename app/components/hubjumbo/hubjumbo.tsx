@@ -37,8 +37,7 @@ export function HubJumbo({
         <Socials />
         <IsaacButton
           text={t("home.contact")}
-          href="https://it.linkedin.com/company/team-isaac-polito"
-          target="_blank"
+          href="/contact"
           rel="noopener noreferrer"
         />
       </article>

@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { MyNavbar } from "../hubjumbo/components/navbar/navbar";
 import { ScrollReveal } from "../shared/ScrollReveal/scroll_reveal";
 import { IsaacButton } from "../shared/IsaacButton/isaac_button";
 import { FaArrowDown } from "react-icons/fa";
-import { TeamAreas } from "./team-areas";
 import { useTranslation } from "../../i18n/language-provider";
-import type { CmsMember } from "../../lib/directus-types";
 
 const milestones = [
   { year: "2002", key: "about.milestone.2002" },
@@ -18,7 +17,7 @@ const milestones = [
   { year: "2024", key: "about.milestone.2024" },
 ] as const;
 
-export function AboutPage({ members }: { members: CmsMember[] }) {
+export function AboutPage({ teamAreas }: { teamAreas: ReactNode }) {
   const { t } = useTranslation();
   const [activeMilestone, setActiveMilestone] = useState(0);
 
@@ -195,7 +194,7 @@ export function AboutPage({ members }: { members: CmsMember[] }) {
           </div>
         </div>
       </section>
-      <TeamAreas members={members} />
+      {teamAreas}
     </main>
   );
 }

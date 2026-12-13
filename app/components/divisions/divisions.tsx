@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "../../i18n/language-provider";
 
 const divisions = [
   {
     name: "Software",
+    teamArea: "software",
     number: "01",
     description:
       "Diamo intelligenza ai robot: sviluppiamo il software che collega sensori, algoritmi e attuatori, trasformando i dati in decisioni e movimenti.",
@@ -13,6 +15,7 @@ const divisions = [
   },
   {
     name: "Management",
+    teamArea: "management",
     number: "02",
     description:
       "Coordiniamo le attività e aiutiamo le idee a diventare progetti concreti. Organizziamo il lavoro, seguiamo le collaborazioni e teniamo unito il team.",
@@ -20,6 +23,7 @@ const divisions = [
   },
   {
     name: "Meccanica",
+    teamArea: "meccanica",
     number: "03",
     description:
       "Progettiamo e realizziamo la struttura dei robot. Dalla modellazione CAD alla prototipazione, scegliamo soluzioni e materiali adatti alle missioni.",
@@ -27,6 +31,7 @@ const divisions = [
   },
   {
     name: "Elettronica",
+    teamArea: "elettronica",
     number: "04",
     description:
       "Progettiamo i circuiti e integriamo l’hardware del robot. Sensori, attuatori e sistemi di alimentazione lavorano insieme in modo affidabile.",
@@ -34,6 +39,7 @@ const divisions = [
   },
   {
     name: "Comunicazione",
+    teamArea: "comunicazione",
     number: "05",
     description:
       "Raccontiamo il team e i suoi progetti, curando la presenza online e gli incontri con il pubblico durante fiere, eventi e dimostrazioni.",
@@ -148,6 +154,25 @@ export function Divisions() {
                 {descriptions[activeDivision.name as keyof typeof descriptions]}
               </p>
             </div>
+            <Link
+              href={`/about?area=${activeDivision.teamArea}#aree-team`}
+              className="isaac-cta isaac-cta--light mt-6 self-start"
+            >
+              <span className="isaac-cta-label">
+                {t("home.divisions.meetTeam")}
+              </span>
+              <span aria-hidden="true" className="isaac-cta-arrow">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 12h13m-5-5 5 5-5 5"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </span>
+            </Link>
           </div>
         </div>
       </div>

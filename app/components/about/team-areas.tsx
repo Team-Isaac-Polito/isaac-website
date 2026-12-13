@@ -134,9 +134,20 @@ function MemberCard({
   );
 }
 
-export function TeamAreas({ members }: { members: CmsMember[] }) {
+export function TeamAreas({
+  members,
+  requestedArea,
+}: {
+  members: CmsMember[];
+  requestedArea?: string;
+}) {
   const { t } = useTranslation();
-  const [activeAreaIndex, setActiveAreaIndex] = useState(0);
+  const requestedAreaIndex = teamAreas.findIndex(
+    (area) => area.id === requestedArea,
+  );
+  const [activeAreaIndex, setActiveAreaIndex] = useState(
+    requestedAreaIndex < 0 ? 0 : requestedAreaIndex,
+  );
   const [firstVisibleMember, setFirstVisibleMember] = useState(1);
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);

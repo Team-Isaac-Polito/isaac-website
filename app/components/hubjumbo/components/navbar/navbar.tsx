@@ -76,7 +76,7 @@ export function MyNavbar({ darkText = false }: { darkText?: boolean }) {
         </span>
       </Link>
       <nav className="col-start-2 hidden w-full items-center uppercase lg:block">
-        <ul className="grid w-full grid-cols-4">
+        <ul className="grid w-full grid-cols-5">
           {navRoutes.map((route) => {
             const isActive =
               pathname === route.path ||
