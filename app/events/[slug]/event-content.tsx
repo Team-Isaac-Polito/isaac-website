@@ -26,7 +26,12 @@ export default function EventContent({ event }: { event: CmsEvent }) {
         <section className="relative isolate flex min-h-[38rem] items-end overflow-hidden bg-[#1b1b3a] px-5 pb-14 pt-32 text-white sm:min-h-[46rem] sm:px-10 sm:pb-20 lg:px-16">
           {cover && (
             <Image
-              src={directusAssetUrl(cover, { width: 1920, quality: 80 })}
+              src={directusAssetUrl(cover, {
+                width: 1920,
+                height: 1080,
+                quality: 80,
+                fit: "cover",
+              })}
               alt=""
               fill
               priority
@@ -123,7 +128,9 @@ export default function EventContent({ event }: { event: CmsEvent }) {
                     <Image
                       src={directusAssetUrl(photo.directus_files_id, {
                         width: 1200,
+                        height: imageIndex % 4 === 0 ? 1500 : 900,
                         quality: 85,
+                        fit: "cover",
                       })}
                       alt={`${event.title}, ${t("events.photoAlt")} ${imageIndex + 1}`}
                       fill

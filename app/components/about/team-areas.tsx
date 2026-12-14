@@ -67,9 +67,10 @@ function MemberCard({
         {member.picture ? (
           <Image
             src={directusAssetUrl(member.picture, {
-              width: 900,
+              width: 720,
               height: 900,
               quality: 50,
+              fit: "cover",
             })}
             alt={`${t("about.area.portrait")} ${name}`}
             fill

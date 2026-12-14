@@ -32,7 +32,12 @@ export default async function Home() {
         backgroundVideo={mk2.video ? directusAssetUrl(mk2.video) : undefined}
         backgroundPoster={
           mk2Cover
-            ? directusAssetUrl(mk2Cover, { width: 1920, quality: 80 })
+            ? directusAssetUrl(mk2Cover, {
+                width: 1920,
+                height: 1080,
+                quality: 80,
+                fit: "cover",
+              })
             : undefined
         }
       />

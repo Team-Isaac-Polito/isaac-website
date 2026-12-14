@@ -58,7 +58,12 @@ export interface CmsSponsor {
 
 export function directusAssetUrl(
   assetId: string,
-  options?: { width?: number; height?: number; quality?: number },
+  options?: {
+    width?: number;
+    height?: number;
+    quality?: number;
+    fit?: "cover" | "contain" | "inside" | "outside";
+  },
 ) {
   if (!assetId) {
     throw new Error("Cannot create a Directus asset URL without an asset ID");

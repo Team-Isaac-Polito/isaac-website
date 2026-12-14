@@ -17,7 +17,9 @@ export function EventsSection({ events }: { events: CmsEvent[] }) {
         title: event.title,
         src: directusAssetUrl(image.directus_files_id, {
           width: 900,
+          height: 1350,
           quality: 75,
+          fit: "cover",
         }),
       })),
     )

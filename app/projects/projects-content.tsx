@@ -26,12 +26,17 @@ function requiredProject(projects: CmsProject[], generation: "mk1" | "mk2") {
   return project;
 }
 
-function projectCover(project: CmsProject) {
+function projectCover(project: CmsProject, width: number, height: number) {
   const assetId = project.gallery[0]?.directus_files_id;
   if (!assetId) {
     throw new Error(`Directus project "${project.title}" has no gallery cover`);
   }
-  return directusAssetUrl(assetId, { width: 1600, quality: 85 });
+  return directusAssetUrl(assetId, {
+    width,
+    height,
+    quality: 85,
+    fit: "cover",
+  });
 }
 
 function projectDescription(project: CmsProject, language: string) {
@@ -65,7 +70,7 @@ export default function ProjectsContent({
         >
           <ProjectReel
             videoUrl={mk2.video ? directusAssetUrl(mk2.video) : null}
-            poster={projectCover(mk2)}
+            poster={projectCover(mk2, 1920, 1080)}
           />
           <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#10102a]/55 via-[#1b1b3a]/50 to-[#10102a]/80" />
           <div
@@ -202,7 +207,7 @@ export default function ProjectsContent({
                 <article id="mk1" className="group scroll-mt-24">
                   <div className="project-photo relative aspect-4/3 overflow-hidden bg-[#f6f5f0]">
                     <Image
-                      src={projectCover(mk1)}
+                      src={projectCover(mk1, 1200, 900)}
                       alt={mk1.title}
                       fill
                       sizes="(min-width: 768px) 48vw, 100vw"
@@ -228,7 +233,7 @@ export default function ProjectsContent({
                 <article id="mk2" className="group scroll-mt-24 md:mt-16">
                   <div className="project-photo relative aspect-4/3 overflow-hidden bg-[#f6f5f0]">
                     <Image
-                      src={projectCover(mk2)}
+                      src={projectCover(mk2, 1200, 900)}
                       alt={mk2.title}
                       fill
                       sizes="(min-width: 768px) 48vw, 100vw"

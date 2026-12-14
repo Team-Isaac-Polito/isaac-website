@@ -15,7 +15,9 @@ export default function EventsContent({ events }: { events: CmsEvent[] }) {
     event.gallery.map((image) => ({
       image: directusAssetUrl(image.directus_files_id, {
         width: 720,
+        height: 1080,
         quality: 75,
+        fit: "cover",
       }),
       title: event.title,
     })),
@@ -100,7 +102,12 @@ export default function EventsContent({ events }: { events: CmsEvent[] }) {
                             <Image
                               src={directusAssetUrl(
                                 photo.directus_files_id,
-                                { width: 1000, quality: 80 },
+                                {
+                                  width: 1000,
+                                  height: 750,
+                                  quality: 80,
+                                  fit: "cover",
+                                },
                               )}
                               alt={`${event.title}, ${t("events.photoAlt")} ${photoIndex + 1}`}
                               fill

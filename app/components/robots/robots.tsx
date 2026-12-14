@@ -22,7 +22,14 @@ export function Robots({ projects }: { projects: CmsProject[] }) {
     return {
       id: project.id,
       name: project.title.toUpperCase(),
-      image: cover ? directusAssetUrl(cover, { width: 1200, quality: 80 }) : null,
+      image: cover
+        ? directusAssetUrl(cover, {
+            width: 1200,
+            height: 900,
+            quality: 80,
+            fit: "cover",
+          })
+        : null,
       href: generation ? `/projects#${generation}` : "/projects",
     };
   });
