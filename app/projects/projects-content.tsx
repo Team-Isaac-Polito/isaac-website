@@ -87,7 +87,7 @@ export default function ProjectsContent({
               {t("projects.kicker")}
               <span aria-hidden="true" className="h-px w-8 bg-[#478d8d]" />
             </p>
-            <h1 className="project-hero-title mt-6 text-[clamp(4.5rem,15vw,12rem)] font-extrabold leading-[0.82] tracking-[-0.08em]">
+            <h1 className="project-hero-title mt-6 text-[clamp(4.5rem,15vw,12rem)] font-extrabold leading-[0.82]">
               RESE<span className="text-[#70b3b0]">.Q</span>
             </h1>
             <div className="my-7 max-w-2xl">
