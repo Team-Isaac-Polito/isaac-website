@@ -7,7 +7,7 @@ import { Socials } from "../components/hubjumbo/components/socials/socials";
 import { ScrollReveal } from "../components/shared/ScrollReveal/scroll_reveal";
 import { ProjectReel } from "./project-reel";
 import { IsaacButton } from "../components/shared/IsaacButton/isaac_button";
-import { FaArrowDown, FaGithub } from "react-icons/fa";
+import { FaArrowDown } from "react-icons/fa";
 import { useTranslation } from "../i18n/language-provider";
 import {
   directusAssetUrl,
