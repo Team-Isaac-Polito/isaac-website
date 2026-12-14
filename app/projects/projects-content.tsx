@@ -60,19 +60,25 @@ export default function ProjectsContent({
   if (!specifications?.length) {
     throw new Error(`Directus project "${mk1.title}" has no specifications`);
   }
+  const disciplines = [
+    { number: "01", label: t("projects.discipline.mechanics") },
+    { number: "02", label: t("projects.discipline.electronics") },
+    { number: "03", label: t("projects.discipline.software") },
+  ];
 
   return (
     <>
       <main className="projects-page overflow-hidden bg-[#f6f5f0] text-[#1b1b3a]">
         <section
           id="robot"
-          className="project-hero relative isolate flex min-h-[min(48rem,100svh)] flex-col items-center justify-between overflow-hidden bg-[#1b1b3a] px-5 pb-7 pt-24 text-white sm:px-8 sm:pb-9 lg:px-16"
+          className="project-hero relative isolate flex min-h-[min(48rem,100svh)] flex-col justify-between overflow-hidden bg-[#1b1b3a] px-5 pb-7 pt-24 text-white sm:px-8 sm:pb-9 lg:px-16"
         >
           <ProjectReel
             videoUrl={mk2.video ? directusAssetUrl(mk2.video) : null}
             poster={projectCover(mk2, 1920, 1080)}
           />
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#10102a]/55 via-[#1b1b3a]/50 to-[#10102a]/80" />
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#10102a]/80 via-[#1b1b3a]/55 to-[#10102a]/45" />
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#10102a]/45 via-transparent to-[#10102a]/75" />
           <div
             aria-hidden="true"
             className="project-grid-overlay pointer-events-none absolute inset-0 -z-10"
@@ -81,26 +87,56 @@ export default function ProjectsContent({
             <MyNavbar />
           </div>
 
-          <div className="project-hero-copy relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center pb-12 pt-16 text-center">
-            <p className="project-hero-kicker flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/85 sm:text-sm">
-              <span aria-hidden="true" className="h-px w-8 bg-[#478d8d]" />
-              {t("projects.kicker")}
-              <span aria-hidden="true" className="h-px w-8 bg-[#478d8d]" />
-            </p>
-            <h1 className="project-hero-title mt-6 text-[clamp(4.5rem,15vw,12rem)] font-extrabold leading-[0.82]">
-              RESE<span className="text-[#70b3b0]">.Q</span>
-            </h1>
-            <div className="my-7 max-w-2xl">
-              <p className="text-lg leading-relaxed text-white/90 sm:text-xl">
+          <div className="project-hero-copy relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 pb-12 pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <div className="project-hero-copy-text flex flex-col items-start">
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/85 sm:text-sm">
+                <span aria-hidden="true" className="h-px w-8 bg-[#70b3b0]" />
+                {t("projects.kicker")}
+              </p>
+              <h1 className="project-hero-title mt-5 text-[clamp(4rem,12vw,9.5rem)] font-extrabold leading-[0.82]">
+                RESE<span className="text-[#70b3b0]">.Q</span>
+              </h1>
+              <p className="my-7 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">
                 {t("projects.intro")}
               </p>
+              <IsaacButton
+                text={t("projects.discover")}
+                href="#architettura"
+                icon={<FaArrowDown />}
+                className="isaac-cta--projects"
+              />
             </div>
-            <IsaacButton
-              text={t("projects.discover")}
-              href="#architettura"
-              icon={<FaArrowDown />}
-              className="isaac-cta--projects"
-            />
+            <figure className="project-hero-visual relative mx-auto w-full max-w-xl lg:ml-auto">
+              <div
+                aria-hidden="true"
+                className="project-hero-frame absolute -inset-3 border border-white/35 sm:-inset-4"
+              />
+              <div className="project-hero-image relative aspect-[4/3] overflow-hidden bg-[#1b1b3a]">
+                <Image
+                  src={projectCover(mk2, 1200, 900)}
+                  alt={mk2.title}
+                  fill
+                  loading="eager"
+                  sizes="(min-width: 1024px) 40vw, (min-width: 640px) 75vw, 90vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#10102a]/85 via-transparent to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-6">
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-white/75">
+                    {t("projects.secondPrototype")}
+                  </span>
+                  <span className="text-xl font-extrabold text-white sm:text-2xl">
+                    {mk2.title.toUpperCase()}
+                  </span>
+                </figcaption>
+              </div>
+              <span
+                aria-hidden="true"
+                className="project-hero-index absolute -bottom-8 -left-2 font-mono text-xs tracking-[0.22em] text-white/65 sm:-left-8"
+              >
+                TEAM ISAAC / 02
+              </span>
+            </figure>
           </div>
         </section>
 
@@ -108,67 +144,91 @@ export default function ProjectsContent({
           id="architettura"
           className="project-grid-pattern scroll-mt-8 bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-16 lg:py-28"
         >
-          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <ScrollReveal direction="left">
-              <p className="mb-5 text-sm font-bold uppercase tracking-[0.18em] text-[#478d8d]">
-                {t("projects.systemKicker")}
-              </p>
-              <h2 className="max-w-xl text-4xl font-extrabold leading-tight sm:text-6xl">
-                {t("projects.systemTitle")}
-              </h2>
-            </ScrollReveal>
-            <ScrollReveal direction="right" delayMs={100}>
-              <div className="border-l-2 border-[#478d8d] pl-6 sm:pl-8">
-                <p className="text-xl leading-relaxed text-[#4f4f60] sm:text-2xl">
-                  {projectDescription(mk2, language)}
+          <div className="mx-auto max-w-7xl">
+            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+              <ScrollReveal direction="left">
+                <p className="mb-5 text-sm font-bold uppercase tracking-[0.18em] text-[#478d8d]">
+                  {t("projects.systemKicker")}
                 </p>
-                <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#676778]">
+                <h2 className="max-w-xl text-4xl font-extrabold leading-tight sm:text-6xl">
+                  {t("projects.systemTitle")}
+                </h2>
+              </ScrollReveal>
+              <ScrollReveal direction="right" delayMs={100}>
+                <p className="max-w-xl border-l-2 border-[#478d8d] pl-6 text-lg leading-relaxed text-[#4f4f60] sm:pl-8 sm:text-xl">
                   {t("projects.systemText2")}
                 </p>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+            </div>
+
+            <div className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-4">
+              {disciplines.map((discipline, index) => (
+                <ScrollReveal
+                  key={discipline.label}
+                  direction="up"
+                  delayMs={index * 90}
+                >
+                  <div className="project-discipline-card flex min-h-24 items-center justify-between border border-[#1b1b3a]/15 bg-white/70 px-5 py-5 sm:px-6">
+                    <span className="font-mono text-sm text-[#478d8d]">
+                      {discipline.number}
+                    </span>
+                    <h3 className="text-xl font-extrabold sm:text-2xl">
+                      {discipline.label}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full bg-[#70b3b0]"
+                    />
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </section>
         <section className="project-grid-pattern px-5 py-20 sm:px-8 sm:py-24 lg:px-16 lg:py-28">
           <div className="mx-auto max-w-7xl">
             <ScrollReveal>
-              <div className="mb-12 max-w-3xl sm:mb-16">
+              <div className="mb-10 max-w-3xl sm:mb-14">
                 <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#478d8d]">
                   {t("projects.anatomy")}
                 </p>
                 <h2 className="text-4xl font-extrabold leading-tight sm:text-6xl">
                   {t("projects.anatomyTitle")}
                 </h2>
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#676778]">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#676778] sm:text-lg">
                   {t("projects.anatomyText")}
                 </p>
               </div>
             </ScrollReveal>
 
-            <div className="border-t-2 border-[#1b1b3a]">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {specifications.map((system, index) => (
-                <ScrollReveal key={system.category} direction="up">
-                  <section className="grid gap-6 border-b border-[#1b1b3a]/20 py-8 md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:py-10">
-                    <div className="grid grid-cols-[3rem_1fr] gap-3">
-                      <span className="pt-1 font-mono text-sm text-[#478d8d]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                <ScrollReveal
+                  key={system.category}
+                  direction="up"
+                  delayMs={index * 100}
+                >
+                  <section className="project-spec-card h-full border border-[#1b1b3a]/12 bg-white/80 p-5 sm:p-7">
+                    <div className="mb-5 flex items-start justify-between gap-4 border-b border-[#1b1b3a]/10 pb-5">
                       <div>
-                        <h3 className="text-3xl font-extrabold">
+                        <h3 className="text-2xl font-extrabold sm:text-3xl">
                           {system.category}
                         </h3>
                         {system.title && (
-                          <p className="mt-2 text-sm text-[#676778]">
+                          <p className="mt-1 text-sm text-[#676778]">
                             {system.title}
                           </p>
                         )}
                       </div>
+                      <span className="font-mono text-sm text-[#478d8d]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                     </div>
                     <dl className="divide-y divide-[#1b1b3a]/10">
                       {system.items.map((item) => (
                         <div
                           key={item.label}
-                          className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 py-3 text-sm sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-4 sm:text-base"
+                          className="project-spec-item grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-3 py-3 text-sm sm:gap-4 sm:text-base"
                         >
                           <dt className="text-[#676778]">{item.label}</dt>
                           <dd className="font-semibold text-[#1b1b3a]">

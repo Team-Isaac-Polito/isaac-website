@@ -80,32 +80,36 @@ h1, h2, h3, h4, h5, h6 {
   animation: project-reel-drift 24s ease-in-out infinite alternate;
 }
 
-.project-hero-copy > * {
+.project-hero-copy-text > * {
   animation: project-hero-arrive 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.project-hero-copy > :nth-child(1) {
+.project-hero-copy-text > :nth-child(1) {
   animation-delay: 150ms;
 }
 
-.project-hero-copy > :nth-child(2) {
+.project-hero-copy-text > :nth-child(2) {
   animation-delay: 300ms;
 }
 
-.project-hero-copy > :nth-child(3) {
+.project-hero-copy-text > :nth-child(3) {
   animation-delay: 450ms;
 }
 
-.project-hero-copy > :nth-child(4) {
+.project-hero-copy-text > :nth-child(4) {
   animation-delay: 600ms;
 }
 
-.project-hero-link span {
-  transition: transform 250ms ease;
+.project-hero-visual {
+  animation: project-hero-arrive 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both;
 }
 
-.project-hero-link:hover span {
-  transform: translateY(3px);
+.project-hero-frame {
+  animation: project-hero-frame-arrive 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 650ms both;
+}
+
+.project-hero-image img {
+  animation: project-hero-image-reveal 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both;
 }
 
 .project-grid-overlay {
@@ -435,6 +439,70 @@ h1, h2, h3, h4, h5, h6 {
   clip-path: inset(0);
 }
 
+.project-discipline-card,
+.project-spec-card {
+  position: relative;
+  transition:
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.project-discipline-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #478d8d;
+  content: "";
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-discipline-card:hover {
+  transform: translateY(-4px);
+  border-color: #478d8d;
+  background-color: #fff;
+}
+
+.project-discipline-card:hover::before {
+  transform: scaleY(1);
+}
+
+.project-spec-card {
+  overflow: hidden;
+}
+
+.project-spec-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: #478d8d;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-spec-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(71 141 141 / 50%);
+  box-shadow: 0 16px 36px rgb(27 27 58 / 8%);
+}
+
+.project-spec-card:hover::before {
+  transform: scaleX(1);
+}
+
+.project-spec-item {
+  transition: background-color 200ms ease;
+}
+
+.project-spec-item:hover {
+  background-color: rgb(71 141 141 / 7%);
+}
+
 @keyframes project-reel-drift {
   from {
     transform: scale(1.04) translate3d(0, 0, 0);
@@ -454,6 +522,30 @@ h1, h2, h3, h4, h5, h6 {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes project-hero-frame-arrive {
+  from {
+    opacity: 0;
+    transform: translate(0.5rem, 0.5rem);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes project-hero-image-reveal {
+  from {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -500,7 +592,10 @@ h1, h2, h3, h4, h5, h6 {
   .scroll-reveal-pending,
   .scroll-reveal-visible,
   .project-reel-video,
-  .project-hero-copy > * {
+  .project-hero-copy-text > *,
+  .project-hero-visual,
+  .project-hero-frame,
+  .project-hero-image img {
     animation: none;
     filter: none;
     opacity: 1;
@@ -517,7 +612,12 @@ h1, h2, h3, h4, h5, h6 {
   .team-area-tab,
   .team-area-tab::before,
   .team-member-contact,
-  .team-gallery-control {
+  .team-gallery-control,
+  .project-discipline-card,
+  .project-discipline-card::before,
+  .project-spec-card,
+  .project-spec-card::before,
+  .project-spec-item {
     transition: none;
   }
 
