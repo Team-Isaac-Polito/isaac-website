@@ -320,7 +320,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 0.9rem;
   overflow: hidden;
   padding: 0.85rem 2.25rem 0.85rem 1.5rem;
-  background: #549697;
+  background: #3c8e90;
   color: #fff;
   clip-path: polygon(0 0, 100% 0, 100% 72%, 88% 100%, 0 100%);
   font-size: 0.8rem;
@@ -338,7 +338,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #1b1b3a;
+  background: #116459;
   clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
   content: "";
   transition: clip-path 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -402,15 +402,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateX(4px);
 }
 
-.isaac-cta--light {
-  background: #70b3b0;
-}
-
 .isaac-cta--projects {
-  background: #478d8d;
-}
-
-.isaac-cta--light::before {
   background: #478d8d;
 }
 
