@@ -11,6 +11,7 @@ import {
   getSponsors,
 } from "./lib/directus";
 import { directusAssetUrl } from "./lib/directus-types";
+import { FollowTeam } from "./components/shared/FollowTeam/follow_team";
 
 export default async function Home() {
   const [projects, events, sponsors] = await Promise.all([
@@ -53,6 +54,7 @@ export default async function Home() {
       <ScrollReveal direction="zoom">
         <SponsorList sponsors={sponsors} />
       </ScrollReveal>
+      <FollowTeam />
       <Footer />
     </>
   );
