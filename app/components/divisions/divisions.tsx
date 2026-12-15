@@ -156,7 +156,7 @@ export function Divisions() {
             </div>
             <Link
               href={`/about?area=${activeDivision.teamArea}#aree-team`}
-              className="isaac-cta isaac-cta--light mt-6 self-start"
+              className="isaac-cta mt-6 self-start"
             >
               <span className="isaac-cta-label">
                 {t("home.divisions.meetTeam")}
