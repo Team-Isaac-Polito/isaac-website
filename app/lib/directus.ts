@@ -6,7 +6,7 @@ import type {
   CmsSponsor,
 } from "./directus-types";
 
-const DIRECTUS_URL = "https://cms.teamisaac.it";
+export const DIRECTUS_URL = "https://cms.teamisaac.it";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -56,5 +56,6 @@ export async function getProjects() {
 
 export async function getSponsors() {
   const sponsors = await fetchCollection<CmsSponsor>("items/sponsor");
-  return sponsors.toSorted((first, second) => first.sorted - second.sorted);
+  console.log("Sponsors fetched:", sponsors);
+  return sponsors;
 }

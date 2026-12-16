@@ -1,4 +1,4 @@
-const DIRECTUS_URL = "https://cms.teamisaac.it";
+import { DIRECTUS_URL } from "./directus";
 
 export interface DirectusGalleryImage {
   id: number;
