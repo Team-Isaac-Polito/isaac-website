@@ -1,4 +1,6 @@
+import "server-only";
 import { cacheLife } from "next/cache";
+import { DIRECTUS_URL } from "./directus-constants";
 import type {
   CmsEvent,
   CmsMember,
@@ -6,7 +8,7 @@ import type {
   CmsSponsor,
 } from "./directus-types";
 
-export const DIRECTUS_URL = "https://cms.teamisaac.it";
+export { DIRECTUS_URL } from "./directus-constants";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

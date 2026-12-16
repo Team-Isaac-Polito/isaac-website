@@ -1,4 +1,4 @@
-import { DIRECTUS_URL } from "./directus";
+import { DIRECTUS_URL } from "./directus-constants";
 
 export interface DirectusGalleryImage {
   id: number;
