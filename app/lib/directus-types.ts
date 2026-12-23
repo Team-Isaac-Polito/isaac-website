@@ -46,6 +46,7 @@ export interface CmsProject {
   specs_eng: CmsProjectSpecSection[] | null;
   gallery: Array<DirectusGalleryImage & { Projects_id: number }>;
   video: string | null;
+  recruitment_banner_enabled?: boolean | null;
 }
 
 export interface CmsSponsor {

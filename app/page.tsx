@@ -2,6 +2,7 @@ import {HubJumbo} from "./components";
 import { Divisions } from "./components/divisions/divisions";
 import { EventsSection } from "./components/events_section/events";
 import { Footer } from "./components/footer/footer";
+import { RecruitmentBanner } from "./components/recruitment_banner/recruitment_banner";
 import { Robots } from "./components/robots/robots";
 import { SponsorList } from "./components/sponsor_list/sponsor_list";
 import { ScrollReveal } from "./components/shared/ScrollReveal/scroll_reveal";
@@ -29,6 +30,7 @@ export default async function Home() {
 
   return (
     <>
+      {mk2.recruitment_banner_enabled === true && <RecruitmentBanner />}
       <HubJumbo
         backgroundVideo={mk2.video ? directusAssetUrl(mk2.video) : undefined}
         backgroundPoster={

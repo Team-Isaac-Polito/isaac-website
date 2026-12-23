@@ -14,9 +14,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-async function fetchCollection<T>(path: string): Promise<T[]> {
+async function fetchCollection<T>(
+  path: string,
+  cacheProfile: "hours" | "minutes" = "hours",
+): Promise<T[]> {
   "use cache";
-  cacheLife("hours");
+  if (cacheProfile === "minutes") {
+    cacheLife("minutes");
+  } else {
+    cacheLife("hours");
+  }
 
   const response = await fetch(`${DIRECTUS_URL}/${path}`);
   if (!response.ok) {
@@ -52,6 +59,7 @@ export async function getEvents() {
 export async function getProjects() {
   const projects = await fetchCollection<CmsProject>(
     "items/Projects?fields=*,gallery.*",
+    "minutes",
   );
   return projects.toSorted((first, second) => first.id - second.id);
 }

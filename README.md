@@ -87,6 +87,10 @@ sezioni mostrano quella dell'altra lingua.
   al momento il sito non mostra le altre immagini della raccolta.
 - `video` è il video Directus del progetto; quello di MK2 viene usato come
   sfondo della pagina Progetti.
+- Per mostrare il banner recruiting nella home, aggiungi alla raccolta
+  `Projects` il campo booleano `recruitment_banner_enabled` e attivalo sul
+  record MK2. Se il campo è assente o disattivato, il banner resta nascosto.
+  Verifica che il ruolo pubblico possa leggere il nuovo campo.
 
 ### Sponsor — `sponsor`
 
@@ -98,10 +102,11 @@ sezioni mostrano quella dell'altra lingua.
 
 Le API Directus devono essere leggibili pubblicamente dal sito e Directus deve
 continuare a servire gli asset. Le richieste sono eseguite lato server e
-memorizzate nella cache Next.js con il profilo `hours` (rivalidazione dopo
-un'ora). Perciò un salvataggio non aggiorna necessariamente la pagina subito:
-attendi la successiva rivalidazione e ricarica il sito. Non c'è un comando di
-invalidazione editoriale nel pannello del sito.
+memorizzate nella cache Next.js: le raccolte usano il profilo `hours`
+(rivalidazione dopo un'ora), mentre `Projects` usa `minutes` per aggiornare
+rapidamente il toggle recruiting. La rivalidazione server-side avviene entro
+un minuto; la cache del browser può mantenere i dati per alcuni minuti. Non c'è
+un comando di invalidazione editoriale nel pannello del sito.
 
 Alcuni elementi grafici non appartengono alle raccolte CMS e restano nel
 repository, per esempio la favicon e alcune immagini di presentazione. Eventi,
