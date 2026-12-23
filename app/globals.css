@@ -398,23 +398,18 @@ h1, h2, h3, h4, h5, h6 {
 .isaac-cta-arrow svg {
   width: 1.25rem;
   height: 1.25rem;
+}
+
+.isaac-cta-arrow-icon {
   transition: transform 250ms ease;
 }
 
-.isaac-cta:hover .isaac-cta-arrow svg {
+.isaac-cta:hover .isaac-cta-arrow-icon {
   transform: translateX(4px);
 }
 
 .isaac-cta--projects {
   background: #478d8d;
-}
-
-.isaac-cta-leading-icon {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  flex: 0 0 auto;
-  place-items: center;
 }
 
 .projects-page .scroll-reveal-pending {
@@ -601,7 +596,7 @@ h1, h2, h3, h4, h5, h6 {
   .isaac-cta,
   .isaac-cta::before,
   .isaac-cta-label::after,
-  .isaac-cta-arrow svg,
+  .isaac-cta-arrow-icon,
   .division-choice,
   .division-choice::before,
   .team-area-tab,

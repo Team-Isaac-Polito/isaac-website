@@ -15,22 +15,23 @@ function ButtonContent({
 }: Pick<IsaacButtonProps, "text" | "icon">) {
   return (
     <>
-      {icon && (
-        <span aria-hidden="true" className="isaac-cta-leading-icon">
-          {icon}
-        </span>
-      )}
       <span className="isaac-cta-label">{text.trim()}</span>
       <span aria-hidden="true" className="isaac-cta-arrow">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M5 12h13m-5-5 5 5-5 5"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-          />
-        </svg>
+        {icon ?? (
+          <svg
+            className="isaac-cta-arrow-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              d="M5 12h13m-5-5 5 5-5 5"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+            />
+          </svg>
+        )}
       </span>
     </>
   );

@@ -2,6 +2,7 @@
 
 import { IsaacButton } from "@/app/components/shared/IsaacButton/isaac_button";
 import { useEffect, useRef } from "react";
+import { FaArrowDown } from "react-icons/fa";
 
 export function EventPopup() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -49,7 +50,11 @@ export function EventPopup() {
           Fiere, dimostrazioni e incontri: vieni a conoscere il Team Isaac e i
           nostri progetti di robotica per la ricerca e il soccorso.
         </p>
-        <IsaacButton text="Scopri gli eventi" href="#eventi" />
+        <IsaacButton
+          text="Scopri gli eventi"
+          href="#eventi"
+          icon={<FaArrowDown />}
+        />
       </div>
     </dialog>
   );

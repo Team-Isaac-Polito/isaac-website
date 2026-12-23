@@ -10,6 +10,8 @@ import {
   directusAssetUrl,
   type CmsEvent,
 } from "../../lib/directus-types";
+import { IsaacButton } from "@/app/components/shared/IsaacButton/isaac_button";
+import { FaArrowDown } from "react-icons/fa";
 
 export default function EventContent({ event }: { event: CmsEvent }) {
   const { t, language } = useTranslation();
@@ -66,13 +68,12 @@ export default function EventContent({ event }: { event: CmsEvent }) {
                 {description}
               </p>
             )}
-            <a
+            <IsaacButton
+              text={t("events.exploreGallery")}
               href="#gallery"
-              className="event-enter mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#f5c64b] px-7 py-3 font-semibold text-[#1b1b3a] transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              {t("events.exploreGallery")}
-              <span aria-hidden="true">↓</span>
-            </a>
+              icon={<FaArrowDown />}
+              className="event-enter mt-9"
+            />
           </div>
         </section>
 
