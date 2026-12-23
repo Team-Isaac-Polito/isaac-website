@@ -48,7 +48,7 @@ export function HubJumbo({
       />
       <div
         aria-hidden="true"
-        className="isaac-pattern isaac-pattern-dark pointer-events-none absolute inset-0 z-[15] opacity-30"
+        className="isaac-pattern isaac-pattern-dark pointer-events-none absolute inset-0 z-[15] opacity-60"
       />
       {backgroundVideo ? (
         <video

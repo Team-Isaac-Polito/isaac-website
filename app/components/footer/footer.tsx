@@ -44,7 +44,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="bg-[#1b1b3a] text-white">
+    <footer className="isaac-pattern isaac-pattern-dark bg-[#1b1b3a] text-white">
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
