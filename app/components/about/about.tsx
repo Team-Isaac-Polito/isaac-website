@@ -15,6 +15,7 @@ const milestones = [
   { year: "2017", key: "about.milestone.2017" },
   { year: "2021", key: "about.milestone.2021" },
   { year: "2024", key: "about.milestone.2024" },
+  { year: "2027", key: "about.milestone.2027" },
 ] as const;
 
 export function AboutPage({ teamAreas }: { teamAreas: ReactNode }) {
@@ -146,11 +147,11 @@ export function AboutPage({ teamAreas }: { teamAreas: ReactNode }) {
           <div
             role="group"
             aria-label={t("about.selectYear")}
-            className="relative grid grid-cols-5 gap-2 border-y border-white/20 py-5 sm:gap-5 sm:py-7"
+            className="relative grid grid-cols-1 place-items-center gap-2 border-y border-white/20 py-5 md:grid-cols-6 md:gap-5 md:py-7"
           >
             <div
               aria-hidden="true"
-              className="absolute left-0 right-0 top-1/2 h-px bg-white/20"
+              className="absolute bottom-7 left-1/2 top-7 w-px -translate-x-1/2 bg-white/20 md:bottom-auto md:left-0 md:right-0 md:top-1/2 md:h-px md:w-auto md:translate-x-0"
             />
             {milestones.map((milestone, index) => {
               const isActive = activeMilestone === index;

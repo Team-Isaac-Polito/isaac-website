@@ -49,6 +49,10 @@ export default function ProjectsContent({
             aria-hidden="true"
             className="project-grid-overlay pointer-events-none absolute inset-0 -z-10"
           />
+          <div
+            aria-hidden="true"
+            className="hero-media-fade pointer-events-none absolute inset-x-0 bottom-0 z-0"
+          />
           <div className="absolute inset-x-0 top-0 z-30">
             <MyNavbar />
           </div>

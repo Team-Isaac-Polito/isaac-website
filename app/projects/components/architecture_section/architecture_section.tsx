@@ -1,7 +1,6 @@
 "use client"
 import { ScrollReveal } from "@/app/components/shared/ScrollReveal/scroll_reveal";
 import { useTranslation } from "@/app/i18n/language-provider";
-import { RobotDisciplines } from "./components/robot_disciplines/robot_disciplines";
 
 export function ArchitectureSection() {
     const { t } = useTranslation();
@@ -26,10 +25,6 @@ export function ArchitectureSection() {
                             {t("projects.systemText2")}
                         </p>
                     </ScrollReveal>
-                </div>
-
-                <div className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-4">
-                    <RobotDisciplines />
                 </div>
             </div>
         </section>

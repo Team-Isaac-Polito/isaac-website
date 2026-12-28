@@ -73,6 +73,10 @@ export function HubJumbo({
           className="pointer-events-none object-cover"
         />
       ) : null}
+      <div
+        aria-hidden="true"
+        className="hero-media-fade pointer-events-none absolute inset-x-0 bottom-0 z-[16]"
+      />
     </section>
   );
 }
