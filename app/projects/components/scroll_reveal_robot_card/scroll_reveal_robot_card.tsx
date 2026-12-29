@@ -17,7 +17,7 @@ export function ScrollRevealRobotCard({ mk }: { mk: CmsProject }) {
                         alt={mk.title}
                         fill
                         sizes="(min-width: 768px) 48vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        className="object-cover"
                     />
                     <span className="absolute left-4 top-4 bg-[#478d8d] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white">
                         {t("projects.secondPrototype")}

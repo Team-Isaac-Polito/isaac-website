@@ -47,7 +47,7 @@ export function EventsCards({ events }: { events: CmsEvent[] }) {
                                             alt={`${event.title}, ${t("events.photoAlt")} ${photoIndex + 1}`}
                                             fill
                                             sizes="(min-width: 1024px) 25vw, 100vw"
-                                            className="object-cover transition-transform duration-700 hover:scale-105"
+                                            className="object-cover"
                                         />
                                     </div>
                                 ))}

@@ -75,7 +75,7 @@ function MemberCard({
             alt={`${t("about.area.portrait")} ${name}`}
             fill
             sizes="(min-width: 1280px) 352px, (min-width: 768px) 40vw, 84vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            className="object-cover"
           />
         ) : (
           <div

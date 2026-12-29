@@ -136,7 +136,7 @@ export default function EventContent({ event }: { event: CmsEvent }) {
                       alt={`${event.title}, ${t("events.photoAlt")} ${imageIndex + 1}`}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#11122d]/45 via-transparent to-transparent opacity-60 transition-opacity group-hover:opacity-100" />
                     <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#11122d]/55 px-3 py-1 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 sm:bottom-5 sm:left-5 sm:px-4 sm:py-2 sm:text-sm">
