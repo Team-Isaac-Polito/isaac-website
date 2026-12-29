@@ -4,7 +4,7 @@ import { Footer } from "../components/footer/footer";
 import { AboutPage } from "../components/about/about";
 import { TeamAreas } from "../components/about/team-areas";
 import type { CmsMember } from "../lib/directus-types";
-import { getMembers } from "../lib/directus";
+import { getHistory, getMembers } from "../lib/directus";
 
 export const metadata: Metadata = {
   title: "About | Team USAAC",
@@ -36,11 +36,12 @@ async function RequestedTeamAreas({
 export default async function About({
   searchParams,
 }: PageProps<"/about">) {
-  const members = await getMembers();
+  const [members, milestones] = await Promise.all([getMembers(), getHistory()]);
 
   return (
     <>
       <AboutPage
+        milestones={milestones}
         teamAreas={
           <Suspense fallback={<TeamAreas members={members} />}>
             <RequestedTeamAreas

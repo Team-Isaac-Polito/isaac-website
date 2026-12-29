@@ -8,20 +8,18 @@ import { ScrollReveal } from "../shared/ScrollReveal/scroll_reveal";
 import { IsaacButton } from "../shared/IsaacButton/isaac_button";
 import { FaArrowDown } from "react-icons/fa";
 import { useTranslation } from "../../i18n/language-provider";
+import type { CmsHistory } from "../../lib/directus-types";
 
-const milestones = [
-  { year: "2002", key: "about.milestone.2002" },
-  { year: "2004", key: "about.milestone.2004" },
-  { year: "2017", key: "about.milestone.2017" },
-  { year: "2021", key: "about.milestone.2021" },
-  { year: "2024", key: "about.milestone.2024" },
-  { year: "2027", key: "about.milestone.2027" },
-] as const;
-
-export function AboutPage({ teamAreas }: { teamAreas: ReactNode }) {
-  const { t } = useTranslation();
+export function AboutPage({
+  milestones,
+  teamAreas,
+}: {
+  milestones: CmsHistory[];
+  teamAreas: ReactNode;
+}) {
+  const { language, t } = useTranslation();
   const [activeMilestone, setActiveMilestone] = useState(0);
-
+  const selectedMilestone = milestones[activeMilestone];
   return (
     <main className="bg-[#f6f5f0] text-[#1b1b3a]">
       <section className="relative isolate flex min-h-[42rem] items-end overflow-hidden bg-[#1b1b3a] px-5 pb-16 pt-32 text-white sm:min-h-[48rem] sm:px-10 sm:pb-24 lg:px-16">
@@ -29,7 +27,7 @@ export function AboutPage({ teamAreas }: { teamAreas: ReactNode }) {
           src="/site/home/hero.png"
           alt=""
           fill
-          priority
+          loading="eager"
           sizes="100vw"
           className="object-cover object-center opacity-45"
         />
@@ -186,12 +184,18 @@ export function AboutPage({ teamAreas }: { teamAreas: ReactNode }) {
             aria-live="polite"
             className="mt-9 min-h-28 max-w-3xl sm:mt-12"
           >
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#73b9b4]">
-              {milestones[activeMilestone].year}
-            </p>
-            <p className="text-xl leading-relaxed text-white/90 sm:text-2xl">
-              {t(milestones[activeMilestone].key)}
-            </p>
+            {selectedMilestone && (
+              <>
+                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#73b9b4]">
+                  {selectedMilestone.year}
+                </p>
+                <p className="whitespace-pre-line text-xl leading-relaxed text-white/90 sm:text-2xl">
+                  {language === "it"
+                    ? selectedMilestone.desc_ita
+                    : selectedMilestone.desc_eng}
+                </p>
+              </>
+            )}
           </div>
         </div>
       </section>

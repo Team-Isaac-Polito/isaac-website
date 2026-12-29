@@ -57,7 +57,9 @@ function DocumentTitleUpdater({ language }: { language: Language }) {
           ? "page.title.projects"
           : pathname === "/events"
             ? "page.title.events"
-            : "page.title.home";
+            : pathname === "/contact"
+              ? "page.title.contact"
+              : "page.title.home";
     document.title = translations[language][titleKey];
   }, [language, pathname]);
 

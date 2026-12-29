@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { DIRECTUS_URL } from "./directus-constants";
 import type {
   CmsEvent,
+  CmsHistory,
   CmsMember,
   CmsProject,
   CmsSponsor,
@@ -47,6 +48,15 @@ async function fetchCollection<T>(
 export async function getMembers() {
   const members = await fetchCollection<CmsMember>("items/Member");
   return members.toSorted((first, second) => first.priority - second.priority);
+}
+
+export async function getHistory() {
+  const milestones = await fetchCollection<CmsHistory>(
+    "items/History?fields=year,desc_ita,desc_eng",
+  );
+  return milestones.toSorted(
+    (first, second) => Number(first.year) - Number(second.year),
+  );
 }
 
 export async function getEvents() {

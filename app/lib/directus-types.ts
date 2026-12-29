@@ -57,6 +57,12 @@ export interface CmsSponsor {
   sorted: number;
 }
 
+export interface CmsHistory {
+  year: string;
+  desc_ita: string | null;
+  desc_eng: string | null;
+}
+
 export function directusAssetUrl(
   assetId: string,
   options?: {
