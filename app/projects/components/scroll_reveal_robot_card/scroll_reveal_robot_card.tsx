@@ -20,7 +20,7 @@ export function ScrollRevealRobotCard({ mk }: { mk: CmsProject }) {
                         className="object-cover"
                     />
                     <span className="absolute left-4 top-4 bg-[#478d8d] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-white">
-                        {t("projects.secondPrototype")}
+                        {mk.id === 1 ? t("projects.firstPrototype") : t("projects.secondPrototype")}
                     </span>
                 </div>
                 <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-[#1b1b3a]/25 pb-4">
