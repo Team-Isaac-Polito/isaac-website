@@ -12,6 +12,7 @@ import {
 import { Footer } from "../components/footer/footer";
 import { MyNavbar } from "../components/hubjumbo/components/navbar/navbar";
 import { useTranslation } from "../i18n/language-provider";
+import { FollowTeam } from "../components/shared/FollowTeam/follow_team";
 
 declare global {
   interface Window {
@@ -157,6 +158,7 @@ export function ContactContent() {
           </div>
         </section>
       </main>
+      <FollowTeam />
       <Footer />
     </>
   );

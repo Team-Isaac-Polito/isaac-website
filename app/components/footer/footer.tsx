@@ -9,32 +9,11 @@ import {
 } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import { useTranslation } from "../../i18n/language-provider";
+import { Socials } from "../hubjumbo/components";
 
 export function Footer() {
   const { t } = useTranslation();
   const [currentYear, setCurrentYear] = useState<number | null>(null);
-  const socialLinks = [
-    {
-      name: "GitHub",
-      href: "https://github.com/Team-Isaac-Polito",
-      icon: <FaGithub />,
-    },
-    {
-      name: "Instagram",
-      href: "https://www.instagram.com/team_isaac_polito/",
-      icon: <FaInstagram />,
-    },
-    {
-      name: "LinkedIn",
-      href: "https://it.linkedin.com/company/team-isaac-polito",
-      icon: <FaLinkedin />,
-    },
-    {
-      name: "YouTube",
-      href: "https://www.youtube.com/@TeamIsaacPoliTo",
-      icon: <FaYoutube />,
-    },
-  ];
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
@@ -59,21 +38,12 @@ export function Footer() {
               Team ISAAC
             </span>
           </div>
-          <ul className="flex items-center gap-3">
-            {socialLinks.map((social) => (
-              <li key={social.name}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-lg text-white transition-colors hover:border-yellow-isaac hover:text-yellow-isaac focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-isaac"
-                >
-                  {social.icon}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Image
+            src="/polito_full_logo.png"
+            width={200}
+            height={100}
+            alt="Logo del Politecnico di Torino"
+          />
         </div>
         <hr className="my-6 border-white/20" />
         <p className="text-sm text-white/75">
