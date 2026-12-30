@@ -1,4 +1,4 @@
-import { directusAssetUrl } from "@/app/lib/directus-types";
+import { CmsProject, directusAssetUrl } from "@/app/lib/directus-types";
 
 export function projectCover(project: CmsProject, width: number, height: number) {
   const assetId = project.gallery[0]?.directus_files_id;

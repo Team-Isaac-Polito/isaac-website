@@ -9,6 +9,14 @@ import type {
   CmsSponsor,
 } from "./directus-types";
 
+type DirectusEvent = Omit<CmsEvent, "gallery"> & {
+  gallery: Array<
+    Omit<CmsEvent["gallery"][number], "directus_files_id"> & {
+      directus_files_id: string | null;
+    }
+  >;
+};
+
 export { DIRECTUS_URL } from "./directus-constants";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -60,10 +68,30 @@ export async function getHistory() {
 }
 
 export async function getEvents() {
-  const events = await fetchCollection<CmsEvent>(
+  const events = await fetchCollection<DirectusEvent>(
     "items/Event?fields=*,gallery.*",
   );
-  return events.toSorted((first, second) => first.order_by - second.order_by);
+  const eventsWithValidGallery = events.map((event) => {
+    const gallery = event.gallery.filter(
+      (image): image is CmsEvent["gallery"][number] =>
+        typeof image.directus_files_id === "string" &&
+        image.directus_files_id.length > 0,
+    );
+
+    if (gallery.length < event.gallery.length) {
+      console.warn(
+        `Directus event "${event.title}" (id ${event.id}) has ${
+          event.gallery.length - gallery.length
+        } gallery item(s) without an asset; skipping them`,
+      );
+    }
+
+    return { ...event, gallery };
+  });
+
+  return eventsWithValidGallery.toSorted(
+    (first, second) => first.order_by - second.order_by,
+  );
 }
 
 export async function getProjects() {
@@ -76,6 +104,5 @@ export async function getProjects() {
 
 export async function getSponsors() {
   const sponsors = await fetchCollection<CmsSponsor>("items/sponsor");
-  console.log("Sponsors fetched:", sponsors);
   return sponsors;
 }
