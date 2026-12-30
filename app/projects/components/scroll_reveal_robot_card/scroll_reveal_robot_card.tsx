@@ -27,7 +27,6 @@ export function ScrollRevealRobotCard({ mk }: { mk: CmsProject }) {
                     <h3 className="text-3xl font-extrabold">
                         {mk.title.toUpperCase()}
                     </h3>
-                    <span className="text-sm font-semibold text-[#4f4f60]">{t("projects.nextIteration")}</span>
                 </div>
                 <p className="mt-4 max-w-xl leading-relaxed text-[#4f4f60]">
                     {projectDescription(mk, language)}
