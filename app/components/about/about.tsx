@@ -84,19 +84,14 @@ export function AboutPage({
               />
             </div>
           </div>
-          <div className="space-y-5 text-base leading-relaxed text-[#4b4b5b] sm:text-lg">
+          <hgroup className="space-y-5 text-base leading-relaxed text-[#4b4b5b] sm:text-lg">
             <p>
               {t("about.paragraph1")}
             </p>
             <p>
               {t("about.paragraph2")}
             </p>
-            <ul className="space-y-2">
-              <li>+ {t("about.value1")}</li>
-              <li>+ {t("about.value2")}</li>
-              <li>+ {t("about.value3")}</li>
-            </ul>
-          </div>
+          </hgroup>
         </div>
 
         <div className="mx-auto mt-16 grid max-w-7xl grid-cols-1 border-y border-[#1b1b3a]/15 sm:grid-cols-3">
