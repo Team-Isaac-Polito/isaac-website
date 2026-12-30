@@ -139,7 +139,7 @@ export function Divisions() {
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-4 -top-16 select-none text-[12rem] font-black leading-none text-white/[0.04] sm:-right-2 sm:-top-24 sm:text-[18rem]"
+              className="pointer-events-none absolute -right-4 -top-16 select-none text-[12rem] font-black leading-none text-white/[0.20] sm:-right-2 sm:-top-24 sm:text-[18rem]"
             >
               {activeDivision.number}
             </span>
